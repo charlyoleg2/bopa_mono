@@ -71,6 +71,8 @@
 		"ci": "run-s check build pretty lint test:unit:once copy_public",
 		"run": "node dist/bopac.js",
 		"run-help": "node dist/bopac.js --help",
+		"run-server": "bash scr/run-bopac.sh",
+		"run-requests": "bash scr/req-bopac.sh",
 		"clean": "rimraf node_modules build dist tmp"
 	},
 	"dependencies": {
