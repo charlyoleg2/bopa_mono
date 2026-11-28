@@ -8,10 +8,12 @@ import { hideBin } from 'yargs/helpers';
 import fs from 'node:fs';
 import { mkdir } from 'node:fs/promises';
 import { Hono } from 'hono';
+import { validator } from 'hono/validator';
 import { serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
 import open from 'open';
 import getport from 'get-port';
+import * as z from 'zod';
 
 import packag from '../package.json' with { type: 'json' };
 
@@ -23,9 +25,9 @@ function sleep(ms: number) {
 	return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-interface tPostMkdir {
-	dirPath: string;
-}
+const zPostMkdir = z.object({
+	dirPath: z.string()
+});
 
 async function mini_server(aDirectory: string, aBrowser: boolean, aPort: number) {
 	//console.log(`dbg022: aDirectory: ${aDirectory}, aBrowser: ${aBrowser}, aPort: ${aPort}`);
@@ -58,22 +60,32 @@ async function mini_server(aDirectory: string, aBrowser: boolean, aPort: number)
 		const rCwd = process.cwd();
 		return ctx.json({ dirname: rCwd });
 	});
-	app.post('/api/bopa/mkdir', async (ctx) => {
-		let rSuccess = false;
-		try {
-			const postJson = await ctx.req.json<tPostMkdir>();
-			const newDir = postJson.dirPath;
-			//const newDir = new URL(postJson.dirPath, import.meta.url);
-			console.log(`mkdir ${newDir}`);
-			await mkdir(newDir, { recursive: true });
-			rSuccess = true;
-		} catch (err) {
-			const errT = err as Error;
-			console.error(errT.message);
-			ctx.status(500);
+	app.post(
+		'/api/bopa/mkdir',
+		validator('json', (value, ctx) => {
+			const parsed = zPostMkdir.safeParse(value);
+			if (!parsed.success) {
+				return ctx.json({ success: false }, 400);
+			}
+			return parsed.data;
+		}),
+		async (ctx) => {
+			let rSuccess = false;
+			try {
+				const postJson = await ctx.req.valid('json');
+				const newDir = postJson.dirPath;
+				//const newDir = new URL(postJson.dirPath, import.meta.url);
+				console.log(`mkdir ${newDir}`);
+				await mkdir(newDir, { recursive: true });
+				rSuccess = true;
+			} catch (err) {
+				const errT = err as Error;
+				console.error(errT.message);
+				ctx.status(500);
+			}
+			return ctx.json({ success: rSuccess });
 		}
-		return ctx.json({ success: rSuccess });
-	});
+	);
 
 	// static content
 	if (aDirectory !== '') {
