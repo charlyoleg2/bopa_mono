@@ -65,6 +65,7 @@ async function mini_server(aDirectory: string, aBrowser: boolean, aPort: number)
 		validator('json', (value, ctx) => {
 			const parsed = zPostMkdir.safeParse(value);
 			if (!parsed.success) {
+				//console.log('dbg068: zod validation fails');
 				return ctx.json({ success: false }, 400);
 			}
 			return parsed.data;
