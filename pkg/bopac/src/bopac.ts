@@ -60,20 +60,19 @@ async function mini_server(aDirectory: string, aBrowser: boolean, aPort: number)
 	});
 	app.post('/api/bopa/mkdir', async (ctx) => {
 		let rSuccess = false;
-		let rDir: string | undefined = '';
 		try {
 			const postJson = await ctx.req.json<tPostMkdir>();
 			const newDir = postJson.dirPath;
 			//const newDir = new URL(postJson.dirPath, import.meta.url);
-			rDir = await mkdir(newDir, { recursive: true });
-			console.log(`created ${rDir}`);
+			console.log(`mkdir ${newDir}`);
+			await mkdir(newDir, { recursive: true });
 			rSuccess = true;
 		} catch (err) {
 			const errT = err as Error;
 			console.error(errT.message);
 			ctx.status(500);
 		}
-		return ctx.json({ success: rSuccess, dirPath: rDir });
+		return ctx.json({ success: rSuccess });
 	});
 
 	// static content
