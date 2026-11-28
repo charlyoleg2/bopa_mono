@@ -6,7 +6,7 @@ import path from 'node:path';
 import yargs from 'yargs';
 import { hideBin } from 'yargs/helpers';
 import fs from 'node:fs';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { Hono } from 'hono';
 import { validator } from 'hono/validator';
 import { serve } from '@hono/node-server';
@@ -27,6 +27,10 @@ function sleep(ms: number) {
 
 const zPostMkdir = z.object({
 	dirPath: z.string()
+});
+const zPostWriteFile = z.object({
+	fPath: z.string(),
+	fContent: z.string()
 });
 
 async function mini_server(aDirectory: string, aBrowser: boolean, aPort: number) {
@@ -78,6 +82,33 @@ async function mini_server(aDirectory: string, aBrowser: boolean, aPort: number)
 				//const newDir = new URL(postJson.dirPath, import.meta.url);
 				console.log(`mkdir ${newDir}`);
 				await mkdir(newDir, { recursive: true });
+				rSuccess = true;
+			} catch (err) {
+				const errT = err as Error;
+				console.error(errT.message);
+				ctx.status(500);
+			}
+			return ctx.json({ success: rSuccess });
+		}
+	);
+	app.post(
+		'/api/bopa/writefile',
+		validator('json', (value, ctx) => {
+			const parsed = zPostWriteFile.safeParse(value);
+			if (!parsed.success) {
+				//console.log('dbg068: zod validation fails');
+				return ctx.json({ success: false }, 400);
+			}
+			return parsed.data;
+		}),
+		async (ctx) => {
+			let rSuccess = false;
+			try {
+				const postJson = await ctx.req.valid('json');
+				const fPath = postJson.fPath;
+				const fContent = postJson.fContent;
+				console.log(`writeFile ${fPath}`);
+				await writeFile(fPath, fContent);
 				rSuccess = true;
 			} catch (err) {
 				const errT = err as Error;
