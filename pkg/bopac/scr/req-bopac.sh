@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# req-bopac.sh
+
+cd $(dirname $0)/..
+echo "req-bopac.sh says Hello!"
+#pwd
+### run server
+#node dist/bopac.js --help
+#node dist/bopac.js -p 50123 -b false &
+#scr/run-bopac.sh
+sleep 1
+### requests
+curl http://localhost:50123/api/bopa/backend
+curl http://localhost:50123/api/bopa/work-dir-name
+curl -X POST http://localhost:50123/api/bopa/mkdir -H "Content-Type: application/json" -d '{"dirPath":"tmp/abc"}'
+curl -X POST http://localhost:50123/api/bopa/mkdir -H "Content-Type: application/json" -d '{"dirPath":"tmp/aaa"}'
+
+
+echo "req-bopac.sh says Bye!"
+
