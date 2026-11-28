@@ -6,6 +6,7 @@ import path from 'node:path';
 import yargs from 'yargs';
 import { hideBin } from 'yargs/helpers';
 import fs from 'node:fs';
+import { mkdir } from 'node:fs/promises';
 import { Hono } from 'hono';
 import { serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
@@ -20,6 +21,10 @@ const defaultPublicDir = path.join(scrDir, 'public');
 // sub-routines
 function sleep(ms: number) {
 	return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+interface tPostMkdir {
+	dirPath: string;
 }
 
 async function mini_server(aDirectory: string, aBrowser: boolean, aPort: number) {
@@ -46,8 +51,29 @@ async function mini_server(aDirectory: string, aBrowser: boolean, aPort: number)
 	const app = new Hono();
 
 	// end-points
-	app.get('/backend', (ctx) => {
+	app.get('/api/bopa/backend', (ctx) => {
 		return ctx.json({ backend: 'NodeJS' });
+	});
+	app.get('/api/bopa/work-dir-name', (ctx) => {
+		const rCwd = process.cwd();
+		return ctx.json({ dirname: rCwd });
+	});
+	app.post('/api/bopa/mkdir', async (ctx) => {
+		let rSuccess = false;
+		let rDir: string | undefined = '';
+		try {
+			const postJson = await ctx.req.json<tPostMkdir>();
+			const newDir = postJson.dirPath;
+			//const newDir = new URL(postJson.dirPath, import.meta.url);
+			rDir = await mkdir(newDir, { recursive: true });
+			console.log(`created ${rDir}`);
+			rSuccess = true;
+		} catch (err) {
+			const errT = err as Error;
+			console.error(errT.message);
+			ctx.status(500);
+		}
+		return ctx.json({ success: rSuccess, dirPath: rDir });
 	});
 
 	// static content
