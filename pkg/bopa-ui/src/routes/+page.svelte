@@ -3,7 +3,7 @@
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
-	let backendNode: boolean = $derived(data.backend === 'NodeJS');
+	let backendNode: boolean = $derived(data.nodeBackend);
 </script>
 
 <BopaUI {backendNode} />
