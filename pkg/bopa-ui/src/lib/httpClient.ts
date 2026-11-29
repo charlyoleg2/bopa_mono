@@ -5,6 +5,9 @@ import * as zz from 'zod';
 const zRespBackend = zz.object({
 	backend: zz.string()
 });
+const zRespWorkDirName = zz.object({
+	dirname: zz.string()
+});
 
 type tRespBackend = zz.infer<typeof zRespBackend>;
 
@@ -27,4 +30,29 @@ async function getNodeBackend(sveltekitFetch): Promise<boolean> {
 	return rNodeBackend;
 }
 
-export { getNodeBackend };
+async function getWorkDirName(): Promise<string[]> {
+	const rNames: string[] = ['', ''];
+	let fullPath = '';
+	try {
+		const resp = await fetch('/api/bopa/work-dir-name');
+		if (resp.ok) {
+			const rawJson = await resp.json();
+			const parsedJson = zRespWorkDirName.parse(rawJson);
+			fullPath = parsedJson.dirname;
+			//} else {
+			//	console.log('ERR020: fetch /api/bopa/backend failed!');
+		}
+	} catch (err) {
+		console.log('ERR023: fetch /api/bopa/work-dir-name failed!');
+		console.log(err);
+	}
+	if (fullPath !== '') {
+		console.log(fullPath);
+		const dirList = fullPath.split('/');
+		rNames[0] = dirList.slice(-1)[0];
+		rNames[1] = dirList.slice(-2)[0];
+	}
+	return rNames;
+}
+
+export { getNodeBackend, getWorkDirName };

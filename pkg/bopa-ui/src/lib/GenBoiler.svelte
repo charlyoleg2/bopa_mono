@@ -1,12 +1,19 @@
 <script lang="ts">
+	import { getWorkDirName } from '#lib/index.ts';
 	interface Props {
 		backendNode: boolean;
 	}
 	let { backendNode }: Props = $props();
+
+	// actions
+	async function actionDownloadZip() {
+		const dirLast = await getWorkDirName();
+		console.log(dirLast);
+	}
 </script>
 
 <div>
-	<button class="writy">Download Zip</button>
+	<button class="writy" onclick={actionDownloadZip}>Download Zip</button>
 	<button class={{ writy: backendNode }}>Write Boiler</button>
 </div>
 
