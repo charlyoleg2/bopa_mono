@@ -83,8 +83,8 @@
 		"vitest": "^5.1.2"
 	},
 	"dependencies": {
-		"@zip.js/zip.js": "^2.25.0",
-		"concept-tree": "^1.0.3",
+		"@zip.js/zip.js": "^2.25.1",
+		"concept-tree": "^1.0.4",
 		"glob": "^14.0.6",
 		"zod": "^4.6.7"
 	}
