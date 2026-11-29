@@ -13,7 +13,7 @@ import { serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
 import open from 'open';
 import getport from 'get-port';
-import * as z from 'zod';
+import * as zz from 'zod';
 
 import packag from '../package.json' with { type: 'json' };
 
@@ -25,12 +25,15 @@ function sleep(ms: number) {
 	return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-const zPostMkdir = z.object({
-	dirPath: z.string()
+const zPostPrint = zz.object({
+	txt: zz.string()
 });
-const zPostWriteFile = z.object({
-	fPath: z.string(),
-	fContent: z.string()
+const zPostMkdir = zz.object({
+	dirPath: zz.string()
+});
+const zPostWriteFile = zz.object({
+	fPath: zz.string(),
+	fContent: zz.string()
 });
 
 async function mini_server(aDirectory: string, aBrowser: boolean, aPort: number) {
@@ -64,6 +67,30 @@ async function mini_server(aDirectory: string, aBrowser: boolean, aPort: number)
 		const rCwd = process.cwd();
 		return ctx.json({ dirname: rCwd });
 	});
+	app.post(
+		'/api/bopa/print',
+		validator('json', (value, ctx) => {
+			const parsed = zPostPrint.safeParse(value);
+			if (!parsed.success) {
+				//console.log('dbg068: zod validation fails');
+				return ctx.json({ success: false }, 400);
+			}
+			return parsed.data;
+		}),
+		async (ctx) => {
+			let rSuccess = false;
+			try {
+				const postJson = await ctx.req.valid('json');
+				console.log(postJson.txt);
+				rSuccess = true;
+			} catch (err) {
+				const errT = err as Error;
+				console.error(errT.message);
+				ctx.status(500);
+			}
+			return ctx.json({ success: rSuccess });
+		}
+	);
 	app.post(
 		'/api/bopa/mkdir',
 		validator('json', (value, ctx) => {

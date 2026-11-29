@@ -14,6 +14,8 @@ echo -e "\nGET backend"
 curl http://localhost:50123/api/bopa/backend
 echo -e "\nGET work-dirname"
 curl http://localhost:50123/api/bopa/work-dir-name
+echo -e "\nPOST print"
+curl -X POST http://localhost:50123/api/bopa/print -H "Content-Type: application/json" -d '{"txt":"hello\nblabla\nbye"}'
 echo -e "\nPOST mkdir"
 curl -X POST http://localhost:50123/api/bopa/mkdir -H "Content-Type: application/json" -d '{"dirPath":"tmp/abc"}'
 echo -e "\nPOST mkdir"
