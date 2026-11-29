@@ -1,4 +1,8 @@
 <script lang="ts">
+	import { recipeStock } from 'bopa-lib';
+
+	const stockList = Object.keys(recipeStock);
+
 	interface Props {
 		recipeName: string;
 		recipeContent: string;
@@ -9,6 +13,7 @@
 	let lastDrop = $state(false);
 	let lastFile = $state(false);
 	let inUrl = $state('');
+	let dropSel = $state('');
 	let inFiles = $state<FileList | null>(null);
 
 	// actions
@@ -29,9 +34,13 @@
 		}
 	}
 	function actionDrop() {
-		lastUrl = false;
-		lastDrop = true;
-		lastFile = false;
+		if (dropSel !== '') {
+			recipeContent = JSON.stringify(recipeStock[dropSel]);
+			recipeName = dropSel;
+			lastUrl = false;
+			lastDrop = true;
+			lastFile = false;
+		}
 	}
 	async function actionFile() {
 		if (inFiles !== null && inFiles.length > 0) {
@@ -57,14 +66,11 @@
 	</article>
 	<article>
 		<h3>Select an embedded recipe</h3>
-		<select name="pets" id="pet-select">
-			<option value="">--Please choose an option--</option>
-			<option value="dog">Dog</option>
-			<option value="cat">Cat</option>
-			<option value="hamster">Hamster</option>
-			<option value="parrot">Parrot</option>
-			<option value="spider">Spider</option>
-			<option value="goldfish">Goldfish</option>
+		<select bind:value={dropSel}>
+			<option value="">--Please choose an recipe--</option>
+			{#each stockList as item, idx (idx)}
+				<option value={item}>{item}</option>
+			{/each}
 		</select>
 		<button class={{ last: lastDrop }} onclick={actionDrop}>Select</button>
 	</article>
