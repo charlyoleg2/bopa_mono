@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { getWorkDirName, postMkdir, postWriteFile } from '#lib/index.ts';
+	import { getWorkDirName, postPrint, postMkdir, postWriteFile } from '#lib/index.ts';
 	interface Props {
 		backendNode: boolean;
 	}
@@ -9,6 +9,8 @@
 	async function actionDownloadZip() {
 		const dirLast = await getWorkDirName();
 		console.log(dirLast);
+		const printOk = await postPrint('lala\nkoko\nnifnif');
+		console.log(printOk);
 		const mkdirOk = await postMkdir('aaaghbaaa');
 		console.log(mkdirOk);
 		const writeFileOk = await postWriteFile('aaa', 'bla\nbli\nbla');

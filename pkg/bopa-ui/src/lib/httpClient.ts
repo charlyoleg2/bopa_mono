@@ -9,8 +9,11 @@ const zRespBackend = zz.object({
 const zRespWorkDirName = zz.object({
 	dirname: zz.string()
 });
-const zRespFs = zz.object({
+const zPostResponse = zz.object({
 	success: zz.boolean()
+});
+const zPostPrint = zz.object({
+	txt: zz.string()
 });
 const zPostMkdir = zz.object({
 	dirPath: zz.string()
@@ -21,6 +24,7 @@ const zPostWriteFile = zz.object({
 });
 
 type tRespBackend = zz.infer<typeof zRespBackend>;
+type tPostPrint = zz.infer<typeof zPostPrint>;
 type tPostMkdir = zz.infer<typeof zPostMkdir>;
 type tPostWriteFile = zz.infer<typeof zPostWriteFile>;
 
@@ -73,6 +77,31 @@ async function getWorkDirName(): Promise<string[]> {
 	return rNames;
 }
 
+async function postPrint(iTxt: string): Promise<boolean> {
+	let rSuccess = false;
+	const postBody: tPostPrint = {
+		txt: iTxt
+	};
+	try {
+		const resp = await fetch('/api/bopa/print', {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify(postBody)
+		});
+		if (resp.ok) {
+			const rawJson = await resp.json();
+			const parsedJson = zPostResponse.parse(rawJson);
+			rSuccess = parsedJson.success;
+			//} else {
+			//	console.log('ERR096: fetch /api/bopa/print failed!');
+		}
+	} catch (err) {
+		console.log('ERR099: fetch /api/bopa/print failed!');
+		console.log(err);
+	}
+	return rSuccess;
+}
+
 async function postMkdir(dirPath: string): Promise<boolean> {
 	let rSuccess = false;
 	const postBody: tPostMkdir = {
@@ -86,7 +115,7 @@ async function postMkdir(dirPath: string): Promise<boolean> {
 		});
 		if (resp.ok) {
 			const rawJson = await resp.json();
-			const parsedJson = zRespFs.parse(rawJson);
+			const parsedJson = zPostResponse.parse(rawJson);
 			rSuccess = parsedJson.success;
 			//} else {
 			//	console.log('ERR091: fetch /api/bopa/mkdir failed!');
@@ -112,7 +141,7 @@ async function postWriteFile(fPath: string, fContent: string): Promise<boolean> 
 		});
 		if (resp.ok) {
 			const rawJson = await resp.json();
-			const parsedJson = zRespFs.parse(rawJson);
+			const parsedJson = zPostResponse.parse(rawJson);
 			rSuccess = parsedJson.success;
 			//} else {
 			//	console.log('ERR118: fetch /api/bopa/writefile failed!');
@@ -124,5 +153,14 @@ async function postWriteFile(fPath: string, fContent: string): Promise<boolean> 
 	return rSuccess;
 }
 
-export type { tPostMkdir, tPostWriteFile };
-export { getNodeBackend, getWorkDirName, postMkdir, postWriteFile, zPostMkdir, zPostWriteFile };
+export type { tPostPrint, tPostMkdir, tPostWriteFile };
+export {
+	getNodeBackend,
+	getWorkDirName,
+	postPrint,
+	postMkdir,
+	postWriteFile,
+	zPostPrint,
+	zPostMkdir,
+	zPostWriteFile
+};
