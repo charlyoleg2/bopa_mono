@@ -9,6 +9,7 @@
 	let lastDrop = $state(false);
 	let lastFile = $state(false);
 	let inUrl = $state('');
+	let inFiles = $state<FileList | null>(null);
 
 	// actions
 	async function actionFetch() {
@@ -32,10 +33,19 @@
 		lastDrop = true;
 		lastFile = false;
 	}
-	function actionFile() {
-		lastUrl = false;
-		lastDrop = false;
-		lastFile = true;
+	async function actionFile() {
+		if (inFiles !== null && inFiles.length > 0) {
+			const oneFile: File = inFiles[0];
+			if (/\.json$/.test(oneFile.name)) {
+				recipeContent = await oneFile.text();
+				//console.log(oneFile.name);
+				//recipeName = oneFile.name.replaceAll(/^.*\//g, '');
+				recipeName = oneFile.name;
+				lastUrl = false;
+				lastDrop = false;
+				lastFile = true;
+			}
+		}
 	}
 </script>
 
@@ -60,7 +70,7 @@
 	</article>
 	<article>
 		<h3>Select a recipe File</h3>
-		<input type="file" accept="application/json" />
+		<input type="file" accept="application/json" bind:files={inFiles} />
 		<button class={{ last: lastFile }} onclick={actionFile}>Load</button>
 	</article>
 </section>
