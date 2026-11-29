@@ -9,8 +9,20 @@ const zRespBackend = zz.object({
 const zRespWorkDirName = zz.object({
 	dirname: zz.string()
 });
+const zRespFs = zz.object({
+	success: zz.boolean()
+});
+const zPostMkdir = zz.object({
+	dirPath: zz.string()
+});
+const zPostWriteFile = zz.object({
+	fPath: zz.string(),
+	fContent: zz.string()
+});
 
 type tRespBackend = zz.infer<typeof zRespBackend>;
+type tPostMkdir = zz.infer<typeof zPostMkdir>;
+type tPostWriteFile = zz.infer<typeof zPostWriteFile>;
 
 // @ts-expect-error : to much effort to import type of sveltekit fetch
 async function getNodeBackend(sveltekitFetch): Promise<boolean> {
@@ -42,10 +54,10 @@ async function getWorkDirName(): Promise<string[]> {
 			const parsedJson = zRespWorkDirName.parse(rawJson);
 			fullPath = parsedJson.dirname;
 			//} else {
-			//	console.log('ERR020: fetch /api/bopa/backend failed!');
+			//	console.log('ERR056: fetch /api/bopa/work-dir-name failed!');
 		}
 	} catch (err) {
-		console.log('ERR023: fetch /api/bopa/work-dir-name failed!');
+		console.log('ERR059: fetch /api/bopa/work-dir-name failed!');
 		console.log(err);
 	}
 	if (fullPath !== '') {
@@ -61,4 +73,30 @@ async function getWorkDirName(): Promise<string[]> {
 	return rNames;
 }
 
-export { getNodeBackend, getWorkDirName };
+async function postMkdir(dirPath: string): Promise<boolean> {
+	let rSuccess = false;
+	const postBody: tPostMkdir = {
+		dirPath: dirPath
+	};
+	try {
+		const resp = await fetch('/api/bopa/mkdir', {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify(postBody)
+		});
+		if (resp.ok) {
+			const rawJson = await resp.json();
+			const parsedJson = zRespFs.parse(rawJson);
+			rSuccess = parsedJson.success;
+			//} else {
+			//	console.log('ERR091: fetch /api/bopa/mkdir failed!');
+		}
+	} catch (err) {
+		console.log('ERR094: fetch /api/bopa/mkdir failed!');
+		console.log(err);
+	}
+	return rSuccess;
+}
+
+export type { tPostMkdir, tPostWriteFile };
+export { getNodeBackend, getWorkDirName, postMkdir, zPostMkdir, zPostWriteFile };
