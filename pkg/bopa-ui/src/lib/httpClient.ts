@@ -1,6 +1,7 @@
 // httpClient.ts
 
 import * as zz from 'zod';
+//import { msleep } from 'bopa-lib';
 
 const zRespBackend = zz.object({
 	backend: zz.string()
@@ -35,6 +36,7 @@ async function getWorkDirName(): Promise<string[]> {
 	let fullPath = '';
 	try {
 		const resp = await fetch('/api/bopa/work-dir-name');
+		//await msleep(2000);
 		if (resp.ok) {
 			const rawJson = await resp.json();
 			const parsedJson = zRespWorkDirName.parse(rawJson);
@@ -49,8 +51,12 @@ async function getWorkDirName(): Promise<string[]> {
 	if (fullPath !== '') {
 		console.log(fullPath);
 		const dirList = fullPath.split('/');
-		rNames[0] = dirList.slice(-1)[0];
-		rNames[1] = dirList.slice(-2)[0];
+		if (dirList.length > 0) {
+			rNames[0] = dirList.slice(-1)[0];
+		}
+		if (dirList.length > 1) {
+			rNames[1] = dirList.slice(-2)[0];
+		}
 	}
 	return rNames;
 }
