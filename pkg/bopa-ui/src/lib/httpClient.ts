@@ -12,13 +12,15 @@ type tRespBackend = zz.infer<typeof zRespBackend>;
 async function getNodeBackend(sveltekitFetch): Promise<boolean> {
 	let rJson: tRespBackend = { backend: 'static' };
 	try {
-		const resp = await sveltekitFetch('/backend');
+		const resp = await sveltekitFetch('/api/bopa/backend');
 		if (resp.ok) {
 			const rawJson = await resp.json();
 			rJson = zRespBackend.parse(rawJson);
+			//} else {
+			//	console.log('ERR020: fetch /api/bopa/backend failed!');
 		}
 	} catch (err) {
-		console.log('ERR018: fetch /backend failed!');
+		console.log('ERR023: fetch /api/bopa/backend failed!');
 		console.log(err);
 	}
 	const rNodeBackend = rJson.backend === 'NodeJS';

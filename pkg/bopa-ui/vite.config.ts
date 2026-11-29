@@ -16,7 +16,7 @@ export default defineConfig({
 			prerender: {
 				handleHttpError: ({ path, referrer, message }) => {
 					// ignore deliberate link to shiny 404 page
-					if (path === '/backend' && referrer === '/') {
+					if (path === '/api/bopa/backend' && referrer === '/') {
 						return;
 					}
 					// otherwise fail the build
