@@ -67,12 +67,18 @@
 		"runAll": "run-s run1 run2",
 		"clean": "rimraf node_modules build dist tmp"
 	},
+	"dependencies": {
+		"@zip.js/zip.js": "^2.25.1",
+		"concept-tree": "^1.0.4",
+		"zod": "^4.6.7"
+	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
 		"@types/eslint__js": "^8.42.3",
 		"@types/node": "^26.6.11",
 		"eslint": "^10.16.0",
 		"eslint-config-prettier": "^10.1.9",
+		"glob": "^14.0.6",
 		"npm-run-all2": "^9.1.0",
 		"prettier": "^3.10.1",
 		"rimraf": "^6.1.4",
@@ -81,11 +87,5 @@
 		"typescript": "^6.0.3",
 		"typescript-eslint": "^8.74.0",
 		"vitest": "^5.1.2"
-	},
-	"dependencies": {
-		"@zip.js/zip.js": "^2.25.1",
-		"concept-tree": "^1.0.4",
-		"glob": "^14.0.6",
-		"zod": "^4.6.7"
 	}
 }
