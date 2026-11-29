@@ -1,12 +1,49 @@
 <script lang="ts">
-	const aaa = 1;
+	interface Props {
+		recipeName: string;
+		recipeContent: string;
+	}
+	let { recipeName = $bindable(), recipeContent = $bindable() }: Props = $props();
+	//
+	let lastUrl = $state(false);
+	let lastDrop = $state(false);
+	let lastFile = $state(false);
+	let inUrl = $state('');
+
+	// actions
+	async function actionFetch() {
+		if (/\.json$/.test(inUrl)) {
+			try {
+				const resp = await fetch(inUrl);
+				if (resp.ok) {
+					recipeContent = await resp.text();
+					recipeName = inUrl.replaceAll(/^.*\//g, '');
+					lastUrl = true;
+					lastDrop = false;
+					lastFile = false;
+				}
+			} catch (err) {
+				console.log(err);
+			}
+		}
+	}
+	function actionDrop() {
+		lastUrl = false;
+		lastDrop = true;
+		lastFile = false;
+	}
+	function actionFile() {
+		lastUrl = false;
+		lastDrop = false;
+		lastFile = true;
+	}
 </script>
 
 <section>
 	<article>
 		<h3>Enter a ULR to a recipe</h3>
-		<input type="url" />
-		<button>Fetch</button>
+		<input type="url" size="40" bind:value={inUrl} />
+		<button class={{ last: lastUrl }} onclick={actionFetch}>Fetch</button>
 	</article>
 	<article>
 		<h3>Select an embedded recipe</h3>
@@ -19,15 +56,12 @@
 			<option value="spider">Spider</option>
 			<option value="goldfish">Goldfish</option>
 		</select>
-		<button>Select</button>
+		<button class={{ last: lastDrop }} onclick={actionDrop}>Select</button>
 	</article>
 	<article>
-		<h3>Select a recipe File {aaa}</h3>
-		<label>
-			Choose a recipe file:
-			<input type="file" accept="application/json" />
-		</label>
-		<button>Load</button>
+		<h3>Select a recipe File</h3>
+		<input type="file" accept="application/json" />
+		<button class={{ last: lastFile }} onclick={actionFile}>Load</button>
 	</article>
 </section>
 
@@ -59,5 +93,9 @@
 		border-radius: 1rem;
 		padding: 1rem;
 		background-color: yellow;
+	}
+	section > article > button.last {
+		border-width: 0.5rem;
+		border-color: violet;
 	}
 </style>

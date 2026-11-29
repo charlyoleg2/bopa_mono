@@ -6,12 +6,17 @@
 		backendNode: boolean;
 	}
 	let { backendNode }: Props = $props();
+
+	// states
+	let recipeName = $state('');
+	let recipeContent = $state('');
 </script>
 
 <div>
 	<h1><b>Bopa</b> quickly writes your boilerplate files</h1>
-	<ChooseRecipe />
-	Recipe: None
+	<ChooseRecipe bind:recipeName bind:recipeContent />
+	<p>Recipe: {recipeName}</p>
+	<p>{recipeContent}</p>
 	<GenBoiler {backendNode} />
 </div>
 
