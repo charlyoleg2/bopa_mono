@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { getWorkDirName, postMkdir } from '#lib/index.ts';
+	import { getWorkDirName, postMkdir, postWriteFile } from '#lib/index.ts';
 	interface Props {
 		backendNode: boolean;
 	}
@@ -11,6 +11,8 @@
 		console.log(dirLast);
 		const mkdirOk = await postMkdir('aaaghbaaa');
 		console.log(mkdirOk);
+		const writeFileOk = await postWriteFile('aaa', 'bla\nbli\nbla');
+		console.log(writeFileOk);
 	}
 </script>
 

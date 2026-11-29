@@ -98,5 +98,31 @@ async function postMkdir(dirPath: string): Promise<boolean> {
 	return rSuccess;
 }
 
+async function postWriteFile(fPath: string, fContent: string): Promise<boolean> {
+	let rSuccess = false;
+	const postBody: tPostWriteFile = {
+		fPath: fPath,
+		fContent: fContent
+	};
+	try {
+		const resp = await fetch('/api/bopa/writefile', {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify(postBody)
+		});
+		if (resp.ok) {
+			const rawJson = await resp.json();
+			const parsedJson = zRespFs.parse(rawJson);
+			rSuccess = parsedJson.success;
+			//} else {
+			//	console.log('ERR118: fetch /api/bopa/writefile failed!');
+		}
+	} catch (err) {
+		console.log('ERR121: fetch /api/bopa/writefile failed!');
+		console.log(err);
+	}
+	return rSuccess;
+}
+
 export type { tPostMkdir, tPostWriteFile };
-export { getNodeBackend, getWorkDirName, postMkdir, zPostMkdir, zPostWriteFile };
+export { getNodeBackend, getWorkDirName, postMkdir, postWriteFile, zPostMkdir, zPostWriteFile };
