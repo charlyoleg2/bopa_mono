@@ -107,11 +107,12 @@
 		display: block;
 		margin: 1rem;
 		border-radius: 1rem;
+		border-width: 0.5rem;
+		border-color: lightgrey;
 		padding: 1rem;
 		background-color: yellow;
 	}
 	section > article > button.last {
-		border-width: 0.5rem;
 		border-color: violet;
 	}
 </style>
