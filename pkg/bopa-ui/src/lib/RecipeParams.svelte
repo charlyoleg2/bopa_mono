@@ -24,7 +24,6 @@
 
 <section>
 	<p>backendNode: {backendNode}</p>
-	<p>paramVal: {Object.keys(paramVal).length}</p>
 	<ol>
 		{#each recipeParams as item, idx (idx)}
 			<li>
@@ -32,7 +31,7 @@
 				<input
 					type="text"
 					size="40"
-					value={paramVal[item.name]}
+					value={paramInit[item.name]}
 					onchange={(eve) => updateParamVal(item.name, eve.currentTarget.value)}
 				/>
 				<p>default: {paramInit[item.name]}</p>
