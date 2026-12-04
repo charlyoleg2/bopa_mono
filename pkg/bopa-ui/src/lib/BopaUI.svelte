@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { tRecipeReadRes, tKeyVal } from 'bopa-lib';
 	import { readRecipe } from 'bopa-lib';
-	import { convParamVal } from './param-lib.ts';
+	import { convParamVal } from './libParam.ts';
 
 	import ChooseRecipe from './ChooseRecipe.svelte';
 	import RecipeParams from './RecipeParams.svelte';

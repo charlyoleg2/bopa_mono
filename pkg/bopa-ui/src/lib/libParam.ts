@@ -1,4 +1,4 @@
-// param-lib.ts
+// libParam.ts
 
 //import type { tRecipeReadRes, tKeyVal } from 'bopa-lib';
 import type { tKeyVal } from 'bopa-lib';
