@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { tRecipeReadRes, tKeyVal } from 'bopa-lib';
 	import { readRecipe } from 'bopa-lib';
+	import { convParamVal } from './param-lib.ts';
 
 	import ChooseRecipe from './ChooseRecipe.svelte';
 	import RecipeParams from './RecipeParams.svelte';
@@ -17,6 +18,7 @@
 	// derived
 	let recipeRead: tRecipeReadRes = $derived(readRecipe(recipeName, recipeContent));
 	let paramVal: tKeyVal = $state({});
+	let paramArray = $derived(convParamVal(paramVal));
 </script>
 
 <div>
@@ -27,6 +29,11 @@
 	<p>ok: {recipeRead.ok} msg: {recipeRead.msg}</p>
 	<RecipeParams {backendNode} recipeJson={recipeRead.recipe} bind:paramVal />
 	<p>paramVal: {Object.keys(paramVal).length}</p>
+	<ol>
+		{#each paramArray as item, idx (idx)}
+			<li>{item.name} : {item.value}</li>
+		{/each}
+	</ol>
 	<GenBoiler {backendNode} />
 </div>
 
