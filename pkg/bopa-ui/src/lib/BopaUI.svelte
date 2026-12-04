@@ -23,17 +23,20 @@
 
 <div>
 	<h1><b>Bopa</b> quickly writes your boilerplate files</h1>
+	<h2>1- Choose a recipe</h2>
 	<ChooseRecipe bind:recipeName bind:recipeContent />
 	<p>Recipe: {recipeName}</p>
 	<!--p>{recipeContent}</p-->
 	<p>ok: {recipeRead.ok} msg: {recipeRead.msg}</p>
 	<RecipeParams {backendNode} recipeJson={recipeRead.recipe} bind:paramVal />
+	<h2>4- Inspect the boilerplate-preview</h2>
 	<p>paramVal: {Object.keys(paramVal).length}</p>
 	<ol>
 		{#each paramArray as item, idx (idx)}
 			<li>{item.name} : {item.value}</li>
 		{/each}
 	</ol>
+	<h2>5- Generate and write the boilerplate</h2>
 	<GenBoiler {backendNode} />
 </div>
 
