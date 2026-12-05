@@ -20,6 +20,7 @@
 	// derived
 	let recipeRead: tRecipeReadRes = $derived(readRecipe(recipeName, recipeContent));
 	let paramVal: tKeyVal = $state({});
+	let uTopDir: string = $state('boba');
 	let paramArray = $derived(convParamVal(paramVal));
 </script>
 
@@ -42,7 +43,7 @@
 		<h2>3- Choose the top-directory name</h2>
 		<TopDir {backendNode} --cbg="#FFA80F" />
 		<h2>4- Inspect the boilerplate-preview</h2>
-		<BoilerPrev {backendNode} --cbg="#FFCF07" />
+		<BoilerPrev recipeJson={recipeRead.recipe} {paramVal} {uTopDir} --cbg="#FFCF07" />
 		<h2>5- Generate and write the boilerplate</h2>
 		<GenBoiler {backendNode} --cbg="#FFF600" />
 	{/if}
