@@ -18,12 +18,18 @@
 	}
 </script>
 
-<div>
+<section>
 	<button class="writy" onclick={actionDownloadZip}>Download Zip</button>
 	<button class={{ writy: backendNode }}>Write Boiler</button>
-</div>
+</section>
 
 <style>
+	section {
+		margin: 0;
+		border-radius: 1rem;
+		padding: 1rem;
+		background-color: var(--cbg);
+	}
 	button {
 		margin: 1rem;
 		border-radius: 1rem;

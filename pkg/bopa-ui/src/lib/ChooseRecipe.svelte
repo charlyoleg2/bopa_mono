@@ -92,7 +92,7 @@
 		margin: 0;
 		border-radius: 1rem;
 		padding: 1rem;
-		background-color: green;
+		background-color: var(--cbg);
 	}
 	section > article {
 		flex-basis: 30%;

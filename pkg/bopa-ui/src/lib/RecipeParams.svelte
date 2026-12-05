@@ -3,11 +3,10 @@
 	import { genParamVal } from 'bopa-lib';
 
 	interface Props {
-		backendNode: boolean;
 		recipeJson: tRecipe;
 		paramVal: tKeyVal;
 	}
-	let { backendNode, recipeJson, paramVal = $bindable() }: Props = $props();
+	let { recipeJson, paramVal = $bindable() }: Props = $props();
 
 	// state and derived
 	let paramDetails = $state(false);
@@ -23,7 +22,6 @@
 </script>
 
 <section>
-	<h2>2- Choose the parameter values</h2>
 	<label><input type="checkbox" bind:checked={paramDetails} />Show the parameter details</label>
 	<ol>
 		{#each recipeParams as item, idx (idx)}
@@ -75,13 +73,14 @@
 			</li>
 		{/each}
 	</ol>
-	<h2>3- Choose the top-directory name</h2>
-	<p>backendNode: {backendNode}</p>
 </section>
 
 <style>
 	section {
-		background-color: lightgrey;
+		margin: 0;
+		border-radius: 1rem;
+		padding: 1rem;
+		background-color: var(--cbg);
 	}
 	section > ol {
 		padding: 0;
