@@ -26,7 +26,7 @@
 	function strFileList(fileList: tRemoteFile[]): string {
 		let rStr = '';
 		for (const [idx, iRF] of fileList.entries()) {
-			rStr += `${String(idx + 1).padStart(1)} - ${iRF.dest}\n`;
+			rStr += `${String(idx + 1).padStart(2)} - ${iRF.dest}\n`;
 		}
 		return rStr;
 	}
