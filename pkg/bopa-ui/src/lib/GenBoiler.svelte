@@ -33,8 +33,9 @@
 	button {
 		margin: 1rem;
 		border-radius: 1rem;
+		border-color: lightgrey;
 		padding: 1rem;
-		background-color: yellow;
+		background-color: lightSkyBlue;
 	}
 	button.writy {
 		border-width: 0.5rem;

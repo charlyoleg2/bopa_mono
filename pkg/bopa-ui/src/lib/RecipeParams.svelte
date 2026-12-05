@@ -89,7 +89,8 @@
 		margin: 1rem;
 	}
 	table {
-		border: 1px solid;
+		/* border: 1px solid; */
+		background-color: lightBlue;
 	}
 	table > tbody > tr > th,
 	table > tbody > tr > td {

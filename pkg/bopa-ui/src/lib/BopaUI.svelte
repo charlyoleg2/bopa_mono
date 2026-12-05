@@ -27,17 +27,25 @@
 	<h1><b>Bopa</b> quickly writes your boilerplate files</h1>
 	<h2>1- Choose a recipe</h2>
 	<ChooseRecipe bind:recipeName bind:recipeContent --cbg="#FE5A1D" />
-	<p>Recipe: {recipeName}</p>
 	<!--p>{recipeContent}</p-->
-	<p>ok: {recipeRead.ok} msg: {recipeRead.msg}</p>
-	<h2>2- Choose the parameter values</h2>
-	<RecipeParams recipeJson={recipeRead.recipe} bind:paramVal --cbg="#FE8116" />
-	<h2>3- Choose the top-directory name</h2>
-	<TopDir {backendNode} --cbg="#FFA80F" />
-	<h2>4- Inspect the boilerplate-preview</h2>
-	<BoilerPrev {backendNode} --cbg="#FFCF07" />
-	<h2>5- Generate and write the boilerplate</h2>
-	<GenBoiler {backendNode} --cbg="#FFF600" />
+	<!--p>{recipeName}</p-->
+	<!--p>ok: {recipeRead.ok} msg: {recipeRead.msg}</p-->
+	{#if !recipeRead.ok}
+		{#if recipeName !== ''}
+			<p>Recipe: {recipeName}</p>
+			<p>{recipeRead.msg}</p>
+		{/if}
+	{:else}
+		<p>Recipe: {recipeName}</p>
+		<h2>2- Choose the parameter values</h2>
+		<RecipeParams recipeJson={recipeRead.recipe} bind:paramVal --cbg="#FE8116" />
+		<h2>3- Choose the top-directory name</h2>
+		<TopDir {backendNode} --cbg="#FFA80F" />
+		<h2>4- Inspect the boilerplate-preview</h2>
+		<BoilerPrev {backendNode} --cbg="#FFCF07" />
+		<h2>5- Generate and write the boilerplate</h2>
+		<GenBoiler {backendNode} --cbg="#FFF600" />
+	{/if}
 	<!-- to be moved -->
 	<p>paramVal: {Object.keys(paramVal).length}</p>
 	<ol>
@@ -55,6 +63,7 @@
 		font-weight: 900;
 	}
 	div {
-		background-color: '#fdf5e6';
+		padding: 1rem;
+		background-color: #f9e4c0;
 	}
 </style>

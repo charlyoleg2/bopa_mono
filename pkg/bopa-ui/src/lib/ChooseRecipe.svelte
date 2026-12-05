@@ -110,7 +110,7 @@
 		border-width: 0.5rem;
 		border-color: lightgrey;
 		padding: 1rem;
-		background-color: yellow;
+		background-color: lightSkyBlue;
 	}
 	section > article > button.last {
 		border-color: violet;
