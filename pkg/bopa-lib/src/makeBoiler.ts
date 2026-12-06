@@ -141,10 +141,10 @@ function genFileList(iTopDir: string, iFileList: tRemoteFile[]): tRemoteFile[] {
 	return rFileList;
 }
 
-function preBoiler(iRecipe: tRecipe, iParamVal: tKeyVal): tPreBoiler {
+function preBoiler(iRecipe: tRecipe, iParamVal: tKeyVal, topDir2: string): tPreBoiler {
 	const [topDir, topDirCnt] = genTopDirName(iRecipe, iParamVal);
 	const [lFile, lDir, pathCnt] = genPath(iRecipe, iParamVal);
-	const topDir2 = iRecipe.topDir.createTopDir ? topDir : '';
+	//const topDir2 = iRecipe.topDir.createTopDir ? topDir : '';
 	const [dirTree, dirList] = genDirTree(topDir2, lFile, lDir);
 	const lFile2 = genFileList(topDir2, lFile);
 	const fContentReplaceKV = genReplaceKV(iRecipe, iParamVal, tReplaceMode.eFContent);

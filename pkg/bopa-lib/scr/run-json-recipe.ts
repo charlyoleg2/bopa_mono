@@ -1,6 +1,6 @@
 // run-json-recipes.ts
 
-import { readRecipe, genParamVal, preBoiler, zipBoiler } from '../src/index.ts';
+import { readRecipe, genParamVal, preBoiler, zipBoiler, genTopDirName } from '../src/index.ts';
 import { glob } from 'glob';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -18,7 +18,10 @@ async function runOne(idx: number, iPath: string) {
 	const res = readRecipe(fName, fText);
 	if (res.ok) {
 		//console.log(res.msg);
-		const boilerPre = preBoiler(res.recipe, genParamVal(res.recipe));
+		const paramVal = genParamVal(res.recipe);
+		const topDir1 = genTopDirName(res.recipe, paramVal)[0];
+		const topDir2 = res.recipe.topDir.createTopDir ? topDir1 : '';
+		const boilerPre = preBoiler(res.recipe, paramVal, topDir2);
 		const fZipName = `${dirOut}/${boilerPre.topDir}.zip`;
 		// log
 		console.log(`\n\n${idx}- Write file ${fZipName}`);
