@@ -129,10 +129,11 @@ function genDirTree(iTopDir: string, iFiles: tRemoteFile[], iDirs: string[]): [s
 
 function genFileList(iTopDir: string, iFileList: tRemoteFile[]): tRemoteFile[] {
 	const rFileList: tRemoteFile[] = [];
+	const topDir2 = iTopDir === '' ? '' : `${iTopDir}/`;
 	for (const iRF of iFileList) {
 		const rRF: tRemoteFile = {
 			orig: iRF.orig,
-			dest: `${iTopDir}/${iRF.dest}`,
+			dest: `${topDir2}${iRF.dest}`,
 			size: iRF.size,
 			replaceCnt: iRF.replaceCnt
 		};
