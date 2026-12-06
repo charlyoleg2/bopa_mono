@@ -39,7 +39,9 @@
 										updateParamVal(item.name, eve.currentTarget.value)}
 								/>
 							</td>
-							<td>{item.default}</td>
+							<td class={{ changed: paramVal[item.name] !== item.default }}>
+								{item.default}
+							</td>
 						</tr>
 						<tr>
 							<td colspan="4">
@@ -95,5 +97,8 @@
 	table > tbody > tr > th,
 	table > tbody > tr > td {
 		min-width: 16rem;
+	}
+	table > tbody > tr > td.changed {
+		background-color: lightGreen;
 	}
 </style>
