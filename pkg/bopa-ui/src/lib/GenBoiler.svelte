@@ -2,7 +2,7 @@
 	import type { tRecipe, tKeyVal } from 'bopa-lib';
 	import type { tTopDirOptions } from './libParam.ts';
 	import { convParamVal } from './libParam.ts';
-	import { getWorkDirName, postPrint, postMkdir, postWriteFile } from '#lib/index.ts';
+	import { getWorkDirName, postPrint, postMkdir, postWriteFile } from './httpClient.ts';
 
 	interface Props {
 		backendNode: boolean;
@@ -45,7 +45,7 @@
 		vTxt = dummy();
 	}
 	async function actionWriteBoiler() {
-		vTxt = dummy();
+		vTxt = '';
 	}
 </script>
 
