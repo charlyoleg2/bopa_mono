@@ -20,8 +20,9 @@
 		recipeJson: tRecipe;
 		paramVal: tKeyVal;
 		uTopDir: string;
+		createTopDir: boolean;
 	}
-	let { recipeJson, paramVal, uTopDir }: Props = $props();
+	let { recipeJson, paramVal, uTopDir, createTopDir }: Props = $props();
 
 	function strFileList(fileList: tRemoteFile[]): string {
 		let rStr = '';
@@ -32,7 +33,8 @@
 	}
 
 	// state and derived
-	let boilerPre: tPreBoiler = $derived(preBoiler(recipeJson, paramVal));
+	let uTopDir2 = $derived(createTopDir ? uTopDir : '');
+	let boilerPre: tPreBoiler = $derived(preBoiler(recipeJson, paramVal, uTopDir2));
 	let fileListStr = $derived(strFileList(boilerPre.fileList));
 	let chgRecommended = $derived(uTopDir !== boilerPre.topDir);
 </script>

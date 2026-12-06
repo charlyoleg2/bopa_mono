@@ -55,7 +55,13 @@
 			--cbg="#FFA80F"
 		/>
 		<h2>4- Inspect the boilerplate-preview</h2>
-		<BoilerPrev recipeJson={recipeRead.recipe} {paramVal} {uTopDir} --cbg="#FFCF07" />
+		<BoilerPrev
+			recipeJson={recipeRead.recipe}
+			{paramVal}
+			{uTopDir}
+			createTopDir={uOpt.createTopDir}
+			--cbg="#FFCF07"
+		/>
 		<h2>5- Generate and write the boilerplate</h2>
 		<GenBoiler
 			{backendNode}
