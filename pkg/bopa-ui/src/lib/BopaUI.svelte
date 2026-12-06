@@ -2,7 +2,7 @@
 	import type { tRecipeReadRes, tKeyVal } from 'bopa-lib';
 	import type { tTopDirOptions } from './libParam.ts';
 	import { readRecipe } from 'bopa-lib';
-	import { convParamVal, uOpt0 } from './libParam.ts';
+	import { uOpt0 } from './libParam.ts';
 
 	import ChooseRecipe from './ChooseRecipe.svelte';
 	import RecipeParams from './RecipeParams.svelte';
@@ -23,11 +23,14 @@
 	let paramVal: tKeyVal = $state({});
 	let uTopDir: string = $state('');
 	let uOpt: tTopDirOptions = $state(uOpt0);
-	let paramArray = $derived(convParamVal(paramVal));
 </script>
 
 <div>
 	<h1><b>Bopa</b> quickly writes your boilerplate files</h1>
+	<p>
+		<i>Bopa online</i> can generate zip-files. <i>Bopa CLI</i> can also write files in the
+		working directory with <code>npx bopac</code>
+	</p>
 	<h2>1- Choose a recipe</h2>
 	<ChooseRecipe bind:recipeName bind:recipeContent --cbg="#FE5A1D" />
 	<!--p>{recipeContent}</p-->
@@ -54,18 +57,15 @@
 		<h2>4- Inspect the boilerplate-preview</h2>
 		<BoilerPrev recipeJson={recipeRead.recipe} {paramVal} {uTopDir} --cbg="#FFCF07" />
 		<h2>5- Generate and write the boilerplate</h2>
-		<GenBoiler {backendNode} --cbg="#FFF600" />
+		<GenBoiler
+			{backendNode}
+			recipeJson={recipeRead.recipe}
+			{paramVal}
+			{uTopDir}
+			{uOpt}
+			--cbg="#FFF600"
+		/>
 	{/if}
-	<!-- to be moved -->
-	<p>paramVal: {Object.keys(paramVal).length}</p>
-	<ol>
-		{#each paramArray as item, idx (idx)}
-			<li>{item.name} : {item.value}</li>
-		{/each}
-	</ol>
-	<p>createTopDir: {uOpt.createTopDir} | {recipeRead.recipe.topDir.createTopDir}</p>
-	<p>checkParentDir: {uOpt.checkParentDir} | {recipeRead.recipe.topDir.checkParentDir}</p>
-	<p>checkEmptyDir: {uOpt.checkEmptyDir} | {recipeRead.recipe.topDir.checkEmptyDir}</p>
 </div>
 
 <style>

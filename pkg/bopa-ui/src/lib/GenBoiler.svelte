@@ -1,12 +1,36 @@
 <script lang="ts">
+	import type { tRecipe, tKeyVal } from 'bopa-lib';
+	import type { tTopDirOptions } from './libParam.ts';
+	import { convParamVal } from './libParam.ts';
 	import { getWorkDirName, postPrint, postMkdir, postWriteFile } from '#lib/index.ts';
+
 	interface Props {
 		backendNode: boolean;
+		recipeJson: tRecipe;
+		paramVal: tKeyVal;
+		uTopDir: string;
+		uOpt: tTopDirOptions;
 	}
-	let { backendNode }: Props = $props();
+	let { backendNode, recipeJson, paramVal, uTopDir, uOpt }: Props = $props();
 
 	// state and derived
 	let vTxt = $state('');
+
+	// functions
+	function dummy(): string {
+		let rTxt = '';
+		rTxt += `recipeJson.files: ${recipeJson.files.length}\n`;
+		rTxt += `uTopDir: ${uTopDir}\n`;
+		rTxt += `paramVal: ${Object.keys(paramVal).length}\n`;
+		const paramArray = convParamVal(paramVal);
+		for (const [idx, item] of paramArray.entries()) {
+			rTxt += `${idx + 1} : ${item.name} : ${item.value}\n`;
+		}
+		rTxt += `createTopDir: ${uOpt.createTopDir} | ${recipeJson.topDir.createTopDir}\n`;
+		rTxt += `checkParentDir: ${uOpt.checkParentDir} | ${recipeJson.topDir.checkParentDir}\n`;
+		rTxt += `checkEmptyDir: ${uOpt.checkEmptyDir} | ${recipeJson.topDir.checkEmptyDir}\n`;
+		return rTxt;
+	}
 
 	// actions
 	async function actionDownloadZip() {
@@ -18,10 +42,10 @@
 		console.log(mkdirOk);
 		const writeFileOk = await postWriteFile('aaa', 'bla\nbli\nbla');
 		console.log(writeFileOk);
-		vTxt += 'hello\nho';
+		vTxt = dummy();
 	}
 	async function actionWriteBoiler() {
-		vTxt += 'lila\nhahaha';
+		vTxt = dummy();
 	}
 </script>
 
