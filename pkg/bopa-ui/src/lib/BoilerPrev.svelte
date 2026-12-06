@@ -34,12 +34,13 @@
 	// state and derived
 	let boilerPre: tPreBoiler = $derived(preBoiler(recipeJson, paramVal));
 	let fileListStr = $derived(strFileList(boilerPre.fileList));
+	let chgRecommended = $derived(uTopDir !== boilerPre.topDir);
 </script>
 
 <section>
 	<article>
 		Top directory <span class="user">{uTopDir}</span>
-		| <span class="recommended">{boilerPre.topDir}</span>
+		| <span class={{ recommended: chgRecommended }}>{boilerPre.topDir}</span>
 		[ {boilerPre.topDirCnt} ]
 	</article>
 	<article>
@@ -68,10 +69,12 @@
 		margin-bottom: 2rem;
 	}
 	section > article > span.user {
+		padding-left: 1rem;
+		padding-right: 1rem;
 		background-color: aliceBlue;
 	}
 	section > article > span.recommended {
-		background-color: lightSkyBlue;
+		background-color: lightPink;
 	}
 	section > article > pre {
 		padding: 1rem;

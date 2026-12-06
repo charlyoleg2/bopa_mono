@@ -20,7 +20,7 @@
 	// derived
 	let recipeRead: tRecipeReadRes = $derived(readRecipe(recipeName, recipeContent));
 	let paramVal: tKeyVal = $state({});
-	let uTopDir: string = $state('boba');
+	let uTopDir: string = $state('');
 	let paramArray = $derived(convParamVal(paramVal));
 </script>
 
@@ -41,7 +41,13 @@
 		<h2>2- Choose the parameter values</h2>
 		<RecipeParams recipeJson={recipeRead.recipe} bind:paramVal --cbg="#FE8116" />
 		<h2>3- Choose the top-directory name</h2>
-		<TopDir {backendNode} --cbg="#FFA80F" />
+		<TopDir
+			{backendNode}
+			recipeJson={recipeRead.recipe}
+			{paramVal}
+			bind:uTopDir
+			--cbg="#FFA80F"
+		/>
 		<h2>4- Inspect the boilerplate-preview</h2>
 		<BoilerPrev recipeJson={recipeRead.recipe} {paramVal} {uTopDir} --cbg="#FFCF07" />
 		<h2>5- Generate and write the boilerplate</h2>
