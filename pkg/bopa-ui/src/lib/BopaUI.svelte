@@ -1,7 +1,8 @@
 <script lang="ts">
 	import type { tRecipeReadRes, tKeyVal } from 'bopa-lib';
+	import type { tTopDirOptions } from './libParam.ts';
 	import { readRecipe } from 'bopa-lib';
-	import { convParamVal } from './libParam.ts';
+	import { convParamVal, uOpt0 } from './libParam.ts';
 
 	import ChooseRecipe from './ChooseRecipe.svelte';
 	import RecipeParams from './RecipeParams.svelte';
@@ -21,6 +22,7 @@
 	let recipeRead: tRecipeReadRes = $derived(readRecipe(recipeName, recipeContent));
 	let paramVal: tKeyVal = $state({});
 	let uTopDir: string = $state('');
+	let uOpt: tTopDirOptions = $state(uOpt0);
 	let paramArray = $derived(convParamVal(paramVal));
 </script>
 
@@ -46,6 +48,7 @@
 			recipeJson={recipeRead.recipe}
 			{paramVal}
 			bind:uTopDir
+			bind:uOpt
 			--cbg="#FFA80F"
 		/>
 		<h2>4- Inspect the boilerplate-preview</h2>
@@ -60,6 +63,9 @@
 			<li>{item.name} : {item.value}</li>
 		{/each}
 	</ol>
+	<p>createTopDir: {uOpt.createTopDir} | {recipeRead.recipe.topDir.createTopDir}</p>
+	<p>checkParentDir: {uOpt.checkParentDir} | {recipeRead.recipe.topDir.checkParentDir}</p>
+	<p>checkEmptyDir: {uOpt.checkEmptyDir} | {recipeRead.recipe.topDir.checkEmptyDir}</p>
 </div>
 
 <style>

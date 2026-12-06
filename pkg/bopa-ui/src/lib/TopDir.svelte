@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { tRecipe, tKeyVal } from 'bopa-lib';
+	import type { tTopDirOptions } from './libParam.ts';
 	import { genTopDirName } from 'bopa-lib';
 
 	interface Props {
@@ -7,11 +8,23 @@
 		recipeJson: tRecipe;
 		paramVal: tKeyVal;
 		uTopDir: string;
+		uOpt: tTopDirOptions;
 	}
-	let { backendNode, recipeJson, paramVal, uTopDir = $bindable() }: Props = $props();
+	let {
+		backendNode,
+		recipeJson,
+		paramVal,
+		uTopDir = $bindable(),
+		uOpt = $bindable()
+	}: Props = $props();
 
 	let [topDirRe, topDirCnt] = $derived(genTopDirName(recipeJson, paramVal));
 	let chgRecommended = $derived(uTopDir !== topDirRe);
+	let tdOptRe: tTopDirOptions = $derived({
+		createTopDir: recipeJson.topDir.createTopDir,
+		checkParentDir: recipeJson.topDir.checkParentDir,
+		checkEmptyDir: recipeJson.topDir.checkEmptyDir
+	});
 
 	// uTopDir reinit after recipeJson change
 	$effect(() => {
@@ -20,6 +33,10 @@
 	function updateTopDir(pVal: string) {
 		uTopDir = pVal;
 	}
+	// uOpt reinit after recipeJson change
+	$effect(() => {
+		uOpt = tdOptRe;
+	});
 </script>
 
 <section>
@@ -32,6 +49,37 @@
 	/>
 	| <span class={{ recommended: chgRecommended }}>{topDirRe}</span>
 	[ {topDirCnt} ] Lala {backendNode}
+	<ol>
+		<li>
+			<label>
+				<input type="checkbox" bind:checked={uOpt.createTopDir} />Create the top-directory
+				of the boilerplate
+			</label>
+			<span class={{ changed: uOpt.createTopDir !== tdOptRe.createTopDir }}>
+				[ {tdOptRe.createTopDir} ]
+			</span>
+		</li>
+		<li>
+			<label>
+				<input type="checkbox" bind:checked={uOpt.checkParentDir} />Check the name of the
+				parent directory
+			</label>
+			(if the top-directory shall be created)
+			<span class={{ changed: uOpt.checkParentDir !== tdOptRe.checkParentDir }}>
+				[ {tdOptRe.checkParentDir} ]
+			</span>
+		</li>
+		<li>
+			<label>
+				<input type="checkbox" bind:checked={uOpt.checkEmptyDir} />Check if the working
+				directory is empty
+			</label>
+			(if the top-directory shall not be created)
+			<span class={{ changed: uOpt.checkEmptyDir !== tdOptRe.checkEmptyDir }}>
+				[ {tdOptRe.checkEmptyDir} ]
+			</span>
+		</li>
+	</ol>
 </section>
 
 <style>
@@ -41,6 +89,7 @@
 		padding: 1rem;
 		background-color: var(--cbg);
 	}
+	section > ol > li > span.changed,
 	section > span.recommended {
 		background-color: lightPink;
 	}
