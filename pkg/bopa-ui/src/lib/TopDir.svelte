@@ -48,12 +48,12 @@
 		onchange={(eve) => updateTopDir(eve.currentTarget.value)}
 	/>
 	| <span class={{ recommended: chgRecommended }}>{topDirRe}</span>
-	[ {topDirCnt} ] Lala {backendNode}
+	[ {topDirCnt} ]
 	<ol>
 		<li>
 			<label>
-				<input type="checkbox" bind:checked={uOpt.createTopDir} />Create the top-directory
-				of the boilerplate
+				<input type="checkbox" bind:checked={uOpt.createTopDir} />
+				Create the top-directory of the boilerplate
 			</label>
 			<span class={{ changed: uOpt.createTopDir !== tdOptRe.createTopDir }}>
 				[ {tdOptRe.createTopDir} ]
@@ -61,8 +61,8 @@
 		</li>
 		<li>
 			<label>
-				<input type="checkbox" bind:checked={uOpt.checkParentDir} />Check the name of the
-				parent directory
+				<input type="checkbox" bind:checked={uOpt.checkParentDir} disabled={!backendNode} />
+				Check the name of the parent directory
 			</label>
 			(if the top-directory shall be created)
 			<span class={{ changed: uOpt.checkParentDir !== tdOptRe.checkParentDir }}>
@@ -71,8 +71,8 @@
 		</li>
 		<li>
 			<label>
-				<input type="checkbox" bind:checked={uOpt.checkEmptyDir} />Check if the working
-				directory is empty
+				<input type="checkbox" bind:checked={uOpt.checkEmptyDir} disabled={!backendNode} />
+				Check if the working directory is empty
 			</label>
 			(if the top-directory shall not be created)
 			<span class={{ changed: uOpt.checkEmptyDir !== tdOptRe.checkEmptyDir }}>

@@ -5,6 +5,9 @@
 	}
 	let { backendNode }: Props = $props();
 
+	// state and derived
+	let vTxt = $state('');
+
 	// actions
 	async function actionDownloadZip() {
 		const dirLast = await getWorkDirName();
@@ -15,12 +18,21 @@
 		console.log(mkdirOk);
 		const writeFileOk = await postWriteFile('aaa', 'bla\nbli\nbla');
 		console.log(writeFileOk);
+		vTxt += 'hello\nho';
+	}
+	async function actionWriteBoiler() {
+		vTxt += 'lila\nhahaha';
 	}
 </script>
 
 <section>
-	<button class="writy" onclick={actionDownloadZip}>Download Zip</button>
-	<button class={{ writy: backendNode }}>Write Boiler</button>
+	<article>
+		<button class="writy" onclick={actionDownloadZip}>Download Zip</button>
+		<button class={{ writy: backendNode }} disabled={!backendNode} onclick={actionWriteBoiler}>
+			Write Boiler
+		</button>
+	</article>
+	<textarea rows="15" bind:value={vTxt}></textarea>
 </section>
 
 <style>
@@ -30,14 +42,25 @@
 		padding: 1rem;
 		background-color: var(--cbg);
 	}
+	article {
+		display: flex;
+		flex-direction: row;
+		flex-wrap: nowrap;
+		justify-content: space-between;
+		align-items: strech;
+	}
 	button {
 		margin: 1rem;
 		border-radius: 1rem;
+		border-width: 0.5rem;
 		border-color: lightgrey;
 		padding: 1rem;
-		background-color: lightSkyBlue;
 	}
 	button.writy {
-		border-width: 0.5rem;
+		background-color: lightSkyBlue;
+	}
+	textarea {
+		width: 100%;
+		box-sizing: border-box;
 	}
 </style>
