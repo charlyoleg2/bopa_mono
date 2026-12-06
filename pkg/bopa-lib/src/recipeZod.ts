@@ -17,7 +17,8 @@ const zRecipe = z.strictObject({
 	topDir: z.strictObject({
 		name: z.string(),
 		createTopDir: z.boolean(),
-		checkParentDir: z.boolean()
+		checkParentDir: z.boolean(),
+		checkEmptyDir: z.boolean()
 	}),
 	files: z.array(
 		z.strictObject({
@@ -33,7 +34,7 @@ type tRecipe = z.infer<typeof zRecipe>;
 
 const cRecipe0: tRecipe = {
 	params: [],
-	topDir: { name: 'recipeZero', createTopDir: false, checkParentDir: true },
+	topDir: { name: 'recipeZero', createTopDir: true, checkParentDir: true, checkEmptyDir: true },
 	files: [],
 	mkdir: [],
 	lastMessages: []
