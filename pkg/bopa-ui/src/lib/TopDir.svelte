@@ -41,12 +41,7 @@
 
 <section>
 	Top directory
-	<input
-		type="text"
-		size="50"
-		value={topDirRe}
-		onchange={(eve) => updateTopDir(eve.currentTarget.value)}
-	/>
+	<input type="text" value={topDirRe} onchange={(eve) => updateTopDir(eve.currentTarget.value)} />
 	| <span class={{ recommended: chgRecommended }}>{topDirRe}</span>
 	[ {topDirCnt} ]
 	<ol>
@@ -88,6 +83,9 @@
 		border-radius: 1rem;
 		padding: 1rem;
 		background-color: var(--cbg);
+	}
+	section > input[type='text'] {
+		width: 40%;
 	}
 	section > ol > li > span.changed,
 	section > span.recommended {

@@ -33,7 +33,6 @@
 							<td colspan="2">
 								<input
 									type="text"
-									size="50"
 									value={paramVal[item.name]}
 									onchange={(eve) =>
 										updateParamVal(item.name, eve.currentTarget.value)}
@@ -91,12 +90,16 @@
 		margin: 1rem;
 	}
 	table {
+		width: 80%;
 		/* border: 1px solid; */
 		background-color: lightBlue;
 	}
 	table > tbody > tr > th,
 	table > tbody > tr > td {
-		min-width: 16rem;
+		min-width: 20%;
+	}
+	table > tbody > tr > td > input[type='text'] {
+		width: 90%;
 	}
 	table > tbody > tr > td.changed {
 		background-color: lightGreen;

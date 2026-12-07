@@ -61,7 +61,7 @@
 <section>
 	<article>
 		<h3>Enter a ULR to a recipe</h3>
-		<input type="url" size="40" bind:value={inUrl} />
+		<input type="url" bind:value={inUrl} />
 		<button class={{ last: lastUrl }} onclick={actionFetch}>Fetch</button>
 	</article>
 	<article>
@@ -102,6 +102,9 @@
 		align-items: center;
 		border-radius: 1rem;
 		background-color: lightblue;
+	}
+	section > article > input[type='url'] {
+		width: 80%;
 	}
 	section > article > button {
 		display: block;
