@@ -29,6 +29,18 @@ interface tZipBoiler {
 	zipBlob: Blob;
 }
 
+const preBoil0: tPreBoiler = {
+	topDir: '',
+	topDirCnt: 0,
+	dirTree: '',
+	dirList: [],
+	pathCnt: 0,
+	fileList: [],
+	fileReplaceKV: {},
+	lastMsg: [],
+	lastMsgCnt: 0
+};
+
 function genTopDirName(iRecipe: tRecipe, iParamVal: tKeyVal): [string, number] {
 	let rTopDirName = iRecipe.topDir.name;
 	const replaceKV = genReplaceKV(iRecipe, iParamVal, tReplaceMode.eLeTopDir);
@@ -236,4 +248,4 @@ async function zipBoiler(iPreBoiler: tPreBoiler, verbose: boolean): Promise<tZip
 }
 
 export type { tRemoteFile, tPreBoiler, tZipBoiler };
-export { genTopDirName, preBoiler, zipBoiler, msleep };
+export { genTopDirName, preBoiler, zipBoiler, msleep, preBoil0 };

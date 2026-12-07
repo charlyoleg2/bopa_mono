@@ -1,17 +1,16 @@
 <script lang="ts">
-	import type { tRecipe, tKeyVal } from 'bopa-lib';
+	import type { tPreBoiler, tZipBoiler } from 'bopa-lib';
 	import type { tTopDirOptions } from './libParam.ts';
-	import { convParamVal } from './libParam.ts';
+	import { zipBoiler } from 'bopa-lib';
 	import { getWorkDirName, postPrint, postMkdir, postWriteFile } from './httpClient.ts';
 
 	interface Props {
 		backendNode: boolean;
-		recipeJson: tRecipe;
-		paramVal: tKeyVal;
+		preBoil: tPreBoiler;
 		uTopDir: string;
 		uOpt: tTopDirOptions;
 	}
-	let { backendNode, recipeJson, paramVal, uTopDir, uOpt }: Props = $props();
+	let { backendNode, preBoil, uTopDir, uOpt }: Props = $props();
 
 	// state and derived
 	let vTxt = $state('');
@@ -19,21 +18,47 @@
 	// functions
 	function dummy(): string {
 		let rTxt = '';
-		rTxt += `recipeJson.files: ${recipeJson.files.length}\n`;
-		rTxt += `uTopDir: ${uTopDir}\n`;
-		rTxt += `paramVal: ${Object.keys(paramVal).length}\n`;
-		const paramArray = convParamVal(paramVal);
-		for (const [idx, item] of paramArray.entries()) {
-			rTxt += `${idx + 1} : ${item.name} : ${item.value}\n`;
-		}
-		rTxt += `createTopDir: ${uOpt.createTopDir} | ${recipeJson.topDir.createTopDir}\n`;
-		rTxt += `checkParentDir: ${uOpt.checkParentDir} | ${recipeJson.topDir.checkParentDir}\n`;
-		rTxt += `checkEmptyDir: ${uOpt.checkEmptyDir} | ${recipeJson.topDir.checkEmptyDir}\n`;
+		rTxt += `createTopDir: ${uOpt.createTopDir}\n`;
+		rTxt += `checkParentDir: ${uOpt.checkParentDir}\n`;
+		rTxt += `checkEmptyDir: ${uOpt.checkEmptyDir}\n`;
 		return rTxt;
+	}
+	function download_binFile(fName: string, fContent: Blob) {
+		//create temporary an invisible element
+		const elem_a_download = document.createElement('a');
+		//const payload = 'data:' + fMime + ';base64,' + fContent;
+		const payload = URL.createObjectURL(fContent);
+		elem_a_download.setAttribute('href', payload);
+		elem_a_download.setAttribute('download', fName);
+		//document.body.appendChild(elem_a_download); // it does not seem required to append the element to the DOM to use it
+		elem_a_download.click();
+		//document.body.removeChild(elem_a_download);
+		elem_a_download.remove(); // Is this really required?
+		URL.revokeObjectURL(payload);
 	}
 
 	// actions
 	async function actionDownloadZip() {
+		const fZipName = `${uTopDir}.zip`;
+		// zip
+		const boilerZip: tZipBoiler = await zipBoiler(preBoil, false);
+		// write binary file
+		//const fArrayBuffer = await boilerZip.zipBlob.arrayBuffer();
+		//const fBuffer = Buffer.from(fArrayBuffer);
+		//await fs.writeFile(fZipName, fBuffer);
+		download_binFile(fZipName, boilerZip.zipBlob);
+		// log2 in vTxt
+		vTxt = `Create zip-file ${fZipName}\n`;
+		vTxt += '  file-list:\n';
+		for (const [idx2, iRF] of boilerZip.fileList.entries()) {
+			const txt = `${idx2 + 1}/${boilerZip.fileList.length} : ${iRF.dest}
+    orig: ${iRF.orig}
+    size: ${iRF.size}   replaceCnt: ${iRF.replaceCnt}\n`;
+			vTxt += txt;
+		}
+		vTxt += `Zip-file ${fZipName} created!\n`;
+	}
+	async function actionWriteBoiler() {
 		const dirLast = await getWorkDirName();
 		console.log(dirLast);
 		const printOk = await postPrint('lala\nkoko\nnifnif');
@@ -43,9 +68,6 @@
 		const writeFileOk = await postWriteFile('aaa', 'bla\nbli\nbla');
 		console.log(writeFileOk);
 		vTxt = dummy();
-	}
-	async function actionWriteBoiler() {
-		vTxt = '';
 	}
 </script>
 

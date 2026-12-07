@@ -19,10 +19,11 @@
 	interface Props {
 		recipeJson: tRecipe;
 		paramVal: tKeyVal;
+		preBoil: tPreBoiler;
 		uTopDir: string;
 		createTopDir: boolean;
 	}
-	let { recipeJson, paramVal, uTopDir, createTopDir }: Props = $props();
+	let { recipeJson, paramVal, preBoil = $bindable(), uTopDir, createTopDir }: Props = $props();
 
 	function strFileList(fileList: tRemoteFile[]): string {
 		let rStr = '';
@@ -37,6 +38,9 @@
 	let boilerPre: tPreBoiler = $derived(preBoiler(recipeJson, paramVal, uTopDir2));
 	let fileListStr = $derived(strFileList(boilerPre.fileList));
 	let chgRecommended = $derived(uTopDir !== boilerPre.topDir);
+	$effect(() => {
+		preBoil = boilerPre;
+	});
 </script>
 
 <section>
