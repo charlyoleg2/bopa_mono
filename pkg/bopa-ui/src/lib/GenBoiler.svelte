@@ -2,7 +2,13 @@
 	import type { tPreBoiler, tZipBoiler } from 'bopa-lib';
 	import type { tTopDirOptions } from './libParam.ts';
 	import { zipBoiler } from 'bopa-lib';
-	import { getWorkDirName, postPrint, postMkdir, postWriteFile } from './httpClient.ts';
+	import {
+		getWorkDirName,
+		getLsWorkDir,
+		postPrint,
+		postMkdir,
+		postWriteFile
+	} from './httpClient.ts';
 
 	interface Props {
 		backendNode: boolean;
@@ -61,6 +67,8 @@
 	async function actionWriteBoiler() {
 		const dirLast = await getWorkDirName();
 		console.log(dirLast);
+		const dirList = await getLsWorkDir();
+		console.log(dirList);
 		const printOk = await postPrint('lala\nkoko\nnifnif');
 		console.log(printOk);
 		const mkdirOk = await postMkdir('aaaghbaaa');

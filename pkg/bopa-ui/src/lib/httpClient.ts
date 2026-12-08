@@ -9,6 +9,9 @@ const zRespBackend = zz.object({
 const zRespWorkDirName = zz.object({
 	dirname: zz.string()
 });
+const zRespLsWorkDir = zz.object({
+	dirList: zz.string()
+});
 const zPostResponse = zz.object({
 	success: zz.boolean()
 });
@@ -75,6 +78,25 @@ async function getWorkDirName(): Promise<string[]> {
 		}
 	}
 	return rNames;
+}
+
+async function getLsWorkDir(): Promise<string[]> {
+	const rDirNames: string[] = [];
+	try {
+		const resp = await fetch('/api/bopa/ls');
+		//await msleep(2000);
+		if (resp.ok) {
+			const rawJson = await resp.json();
+			const parsedJson = zRespLsWorkDir.parse(rawJson);
+			rDirNames.push(...parsedJson.dirList);
+			//} else {
+			//	console.log('ERR056: fetch /api/bopa/work-dir-name failed!');
+		}
+	} catch (err) {
+		console.log('ERR059: fetch /api/bopa/work-dir-name failed!');
+		console.log(err);
+	}
+	return rDirNames;
 }
 
 async function postPrint(iTxt: string): Promise<boolean> {
@@ -157,6 +179,7 @@ export type { tPostPrint, tPostMkdir, tPostWriteFile };
 export {
 	getNodeBackend,
 	getWorkDirName,
+	getLsWorkDir,
 	postPrint,
 	postMkdir,
 	postWriteFile,
