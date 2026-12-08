@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { tRecipeReadRes, tKeyVal, tPreBoiler } from 'bopa-lib';
 	import type { tTopDirOptions } from './libParam.ts';
-	import { readRecipe, preBoil0 } from 'bopa-lib';
+	import { readRecipe, preBoiler } from 'bopa-lib';
 	import { uOpt0 } from './libParam.ts';
 
 	import ChooseRecipe from './ChooseRecipe.svelte';
@@ -23,7 +23,8 @@
 	let paramVal: tKeyVal = $state({});
 	let uTopDir: string = $state('');
 	let uOpt: tTopDirOptions = $state(uOpt0);
-	let preBoil: tPreBoiler = $state(preBoil0);
+	let uTopDir2 = $derived(uOpt.createTopDir ? uTopDir : '');
+	let preBoil: tPreBoiler = $derived(preBoiler(recipeRead.recipe, paramVal, uTopDir2));
 </script>
 
 <div>
@@ -56,14 +57,7 @@
 			--cbg="#FFA80F"
 		/>
 		<h2>4- Inspect the boilerplate-preview</h2>
-		<BoilerPrev
-			recipeJson={recipeRead.recipe}
-			{paramVal}
-			bind:preBoil
-			{uTopDir}
-			createTopDir={uOpt.createTopDir}
-			--cbg="#FFCF07"
-		/>
+		<BoilerPrev {preBoil} {uTopDir} --cbg="#FFCF07" />
 		<h2>5- Generate and write the boilerplate</h2>
 		<GenBoiler {backendNode} {preBoil} {uTopDir} {uOpt} --cbg="#FFF600" />
 	{/if}

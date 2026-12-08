@@ -1,6 +1,5 @@
 <script lang="ts">
-	import type { tRecipe, tKeyVal, tPreBoiler, tRemoteFile } from 'bopa-lib';
-	import { preBoiler } from 'bopa-lib';
+	import type { tPreBoiler, tRemoteFile } from 'bopa-lib';
 
 	/*
 	interface tPreBoiler {
@@ -17,13 +16,10 @@
 	*/
 
 	interface Props {
-		recipeJson: tRecipe;
-		paramVal: tKeyVal;
 		preBoil: tPreBoiler;
 		uTopDir: string;
-		createTopDir: boolean;
 	}
-	let { recipeJson, paramVal, preBoil = $bindable(), uTopDir, createTopDir }: Props = $props();
+	let { preBoil, uTopDir }: Props = $props();
 
 	function strFileList(fileList: tRemoteFile[]): string {
 		let rStr = '';
@@ -34,32 +30,27 @@
 	}
 
 	// state and derived
-	let uTopDir2 = $derived(createTopDir ? uTopDir : '');
-	let boilerPre: tPreBoiler = $derived(preBoiler(recipeJson, paramVal, uTopDir2));
-	let fileListStr = $derived(strFileList(boilerPre.fileList));
-	let chgRecommended = $derived(uTopDir !== boilerPre.topDir);
-	$effect(() => {
-		preBoil = boilerPre;
-	});
+	let fileListStr = $derived(strFileList(preBoil.fileList));
+	let chgRecommended = $derived(uTopDir !== preBoil.topDir);
 </script>
 
 <section>
 	<article>
 		Top directory <span class="user">{uTopDir}</span>
-		| <span class={{ recommended: chgRecommended }}>{boilerPre.topDir}</span>
-		[ {boilerPre.topDirCnt} ]
+		| <span class={{ recommended: chgRecommended }}>{preBoil.topDir}</span>
+		[ {preBoil.topDirCnt} ]
 	</article>
 	<article>
-		Directory tree [ {boilerPre.pathCnt} ]
-		<pre>{boilerPre.dirTree}</pre>
+		Directory tree [ {preBoil.pathCnt} ]
+		<pre>{preBoil.dirTree}</pre>
 	</article>
 	<article>
 		File list
 		<pre>{fileListStr}</pre>
 	</article>
 	<article>
-		Last messages [ {boilerPre.lastMsgCnt} ]
-		<pre>{boilerPre.lastMsg.join('\n')}</pre>
+		Last messages [ {preBoil.lastMsgCnt} ]
+		<pre>{preBoil.lastMsg.join('\n')}</pre>
 	</article>
 </section>
 
