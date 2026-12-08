@@ -65,17 +65,18 @@
 		vTxt += `Zip-file ${fZipName} created!\n`;
 	}
 	async function actionWriteBoiler() {
+		vTxt = 'actionWriteBoiler';
 		const dirLast = await getWorkDirName();
-		console.log(dirLast);
+		vTxt += `dirLast: ${dirLast}`;
 		const dirList = await getLsWorkDir();
-		console.log(dirList);
+		vTxt += `dirList: ${dirList}`;
 		const printOk = await postPrint('lala\nkoko\nnifnif');
-		console.log(printOk);
+		vTxt += `printOk: ${printOk}`;
 		const mkdirOk = await postMkdir('aaaghbaaa');
-		console.log(mkdirOk);
+		vTxt += `mkdirOk: ${mkdirOk}`;
 		const writeFileOk = await postWriteFile('aaa', 'bla\nbli\nbla');
-		console.log(writeFileOk);
-		vTxt = dummy();
+		vTxt += `writeFileOk: ${writeFileOk}`;
+		vTxt += dummy();
 	}
 </script>
 

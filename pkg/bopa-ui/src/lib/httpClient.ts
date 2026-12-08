@@ -10,7 +10,7 @@ const zRespWorkDirName = zz.object({
 	dirname: zz.string()
 });
 const zRespLsWorkDir = zz.object({
-	dirList: zz.string()
+	dirList: zz.array(zz.string())
 });
 const zPostResponse = zz.object({
 	success: zz.boolean()
@@ -68,7 +68,7 @@ async function getWorkDirName(): Promise<string[]> {
 		console.log(err);
 	}
 	if (fullPath !== '') {
-		console.log(fullPath);
+		//console.log(fullPath);
 		const dirList = fullPath.split('/');
 		if (dirList.length > 0) {
 			rNames[0] = dirList.slice(-1)[0];
@@ -93,7 +93,7 @@ async function getLsWorkDir(): Promise<string[]> {
 			//	console.log('ERR056: fetch /api/bopa/work-dir-name failed!');
 		}
 	} catch (err) {
-		console.log('ERR059: fetch /api/bopa/work-dir-name failed!');
+		console.log('ERR096: fetch /api/bopa/ls failed!');
 		console.log(err);
 	}
 	return rDirNames;
@@ -115,7 +115,7 @@ async function postPrint(iTxt: string): Promise<boolean> {
 			const parsedJson = zPostResponse.parse(rawJson);
 			rSuccess = parsedJson.success;
 			//} else {
-			//	console.log('ERR096: fetch /api/bopa/print failed!');
+			//	console.log('ERR118: fetch /api/bopa/print failed!');
 		}
 	} catch (err) {
 		console.log('ERR099: fetch /api/bopa/print failed!');
