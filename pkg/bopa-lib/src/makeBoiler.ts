@@ -247,5 +247,5 @@ async function zipBoiler(iPreBoiler: tPreBoiler, verbose: boolean): Promise<tZip
 	return rZipBoiler;
 }
 
-export type { tRemoteFile, tPreBoiler, tZipBoiler };
-export { genTopDirName, preBoiler, zipBoiler, msleep, preBoil0 };
+export type { tRemoteFile, tPreBoiler, tZipBoiler, tFfetch };
+export { genTopDirName, preBoiler, zipBoiler, msleep, preBoil0, ffetch };

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { tPreBoiler, tZipBoiler } from 'bopa-lib';
+	import type { tPreBoiler, tZipBoiler, tFfetch } from 'bopa-lib';
 	import type { tTopDirOptions } from './libParam.ts';
-	import { zipBoiler } from 'bopa-lib';
+	import { zipBoiler, ffetch } from 'bopa-lib';
 	import {
 		getWorkDirName,
 		getLsWorkDir,
@@ -22,12 +22,38 @@
 	let vTxt = $state('');
 
 	// functions
-	function dummy(): string {
-		let rTxt = '';
-		rTxt += `createTopDir: ${uOpt.createTopDir}\n`;
-		rTxt += `checkParentDir: ${uOpt.checkParentDir}\n`;
-		rTxt += `checkEmptyDir: ${uOpt.checkEmptyDir}\n`;
-		return rTxt;
+	function firstFiles(): string[] {
+		const rFirst: string[] = [];
+		if (uTopDir !== '' || uOpt.createTopDir) {
+			rFirst.push(uTopDir);
+		} else {
+			for (const item of preBoil.dirList) {
+				const one = item.replaceAll(/\/.*$/g, '');
+				if (!rFirst.includes(one)) {
+					rFirst.push(one);
+				}
+			}
+			for (const item of preBoil.fileList) {
+				const one = item.dest.replaceAll(/\/.*$/g, '');
+				if (!rFirst.includes(one)) {
+					rFirst.push(one);
+				}
+			}
+		}
+		return rFirst;
+	}
+	async function checkFirst(): Promise<[boolean, string[], string[]]> {
+		let rOk = true;
+		const rBadNames: string[] = [];
+		const rDirList = await getLsWorkDir();
+		const firstF = firstFiles();
+		for (const item of firstF) {
+			if (rDirList.includes(item)) {
+				rOk = false;
+				rBadNames.push(item);
+			}
+		}
+		return [rOk, rBadNames, rDirList];
 	}
 	function download_binFile(fName: string, fContent: Blob) {
 		//create temporary an invisible element
@@ -65,18 +91,48 @@
 		vTxt += `Zip-file ${fZipName} created!\n`;
 	}
 	async function actionWriteBoiler() {
-		vTxt = 'actionWriteBoiler\n';
+		vTxt = 'Bopac writes a BoilerPlate\n';
+		const [firstOk, firstBad, dirList] = await checkFirst();
+		if (!firstOk) {
+			vTxt += `ERR097: existing file conflicts: ${firstBad.join(', ')}\n`;
+			await postPrint(vTxt);
+			return;
+		}
+		if (uOpt.checkEmptyDir && !uOpt.createTopDir && dirList.length > 0) {
+			vTxt += `ERR101: not empty directory: ${dirList.join(', ')}\n`;
+			await postPrint(vTxt);
+			return;
+		}
 		const dirLast = await getWorkDirName();
-		vTxt += `dirLast: ${dirLast}\n`;
-		const dirList = await getLsWorkDir();
-		vTxt += `dirList: ${dirList}\n`;
-		const printOk = await postPrint('lala\nkoko\nnifnif');
-		vTxt += `printOk: ${printOk}\n`;
-		const mkdirOk = await postMkdir('aaaghbaaa');
-		vTxt += `mkdirOk: ${mkdirOk}\n`;
-		const writeFileOk = await postWriteFile('aaa', 'bla\nbli\nbla');
-		vTxt += `writeFileOk: ${writeFileOk}\n`;
-		vTxt += dummy();
+		if (uOpt.checkParentDir && uOpt.createTopDir && dirLast[0] === uTopDir) {
+			vTxt += `ERR105: parent directory and top-directory have the same name: ${uTopDir}\n`;
+			await postPrint(vTxt);
+			return;
+		}
+		// mkdir
+		let errCnt = 0;
+		for (const [idx, item] of preBoil.dirList.entries()) {
+			const mkdirOk = await postMkdir(item);
+			errCnt += mkdirOk ? 0 : 1;
+			vTxt += `${String(idx + 1).padStart(2)} : ${item} : ${mkdirOk}\n`;
+		}
+		// fetch files
+		const resFetch: tFfetch[] = await Promise.all(
+			preBoil.fileList.map((iRF) => ffetch(preBoil.fileReplaceKV, iRF.orig))
+		);
+		// write files
+		for (const [idx, iRF] of preBoil.fileList.entries()) {
+			//const [ftxt, fsize, fcnt] = await ffetch(iPreBoiler.fileReplaceKV, iRF.orig);
+			const [ftxt, fsize, fcnt] = resFetch[idx];
+			const writeFileOk = await postWriteFile(iRF.dest, ftxt);
+			errCnt += writeFileOk ? 0 : 1;
+			vTxt += `${String(idx + 1).padStart(2)}/${preBoil.fileList.length} : ${iRF.dest} : s${fsize} r${fcnt} : ${writeFileOk}\n`;
+		}
+		// final
+		vTxt += `Bopac finishes with ${errCnt} errors\n`;
+		vTxt += `Next steps:\n`;
+		vTxt += preBoil.lastMsg.join('\n');
+		await postPrint(vTxt);
 	}
 </script>
 
