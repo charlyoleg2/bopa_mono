@@ -111,7 +111,7 @@ async function mini_server(aDirectory: string, aBrowser: boolean, aPort: number)
 				const postJson = await ctx.req.valid('json');
 				const newDir = postJson.dirPath;
 				//const newDir = new URL(postJson.dirPath, import.meta.url);
-				console.log(`mkdir ${newDir}`);
+				//console.log(`mkdir ${newDir}`);
 				await mkdir(newDir, { recursive: true });
 				rSuccess = true;
 			} catch (err) {
@@ -138,7 +138,7 @@ async function mini_server(aDirectory: string, aBrowser: boolean, aPort: number)
 				const postJson = await ctx.req.valid('json');
 				const fPath = postJson.fPath;
 				const fContent = postJson.fContent;
-				console.log(`writeFile ${fPath}`);
+				//console.log(`writeFile ${fPath}`);
 				await writeFile(fPath, fContent);
 				rSuccess = true;
 			} catch (err) {

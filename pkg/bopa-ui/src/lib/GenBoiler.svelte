@@ -114,7 +114,7 @@
 		for (const [idx, item] of preBoil.dirList.entries()) {
 			const mkdirOk = await postMkdir(item);
 			errCnt += mkdirOk ? 0 : 1;
-			vTxt += `${String(idx + 1).padStart(2)} : ${item} : ${mkdirOk}\n`;
+			vTxt += `${String(idx + 1).padStart(2)}/${preBoil.dirList.length} : ${item} : ${mkdirOk ? 'ok' : 'error'}\n`;
 		}
 		// fetch files
 		const resFetch: tFfetch[] = await Promise.all(
@@ -126,7 +126,7 @@
 			const [ftxt, fsize, fcnt] = resFetch[idx];
 			const writeFileOk = await postWriteFile(iRF.dest, ftxt);
 			errCnt += writeFileOk ? 0 : 1;
-			vTxt += `${String(idx + 1).padStart(2)}/${preBoil.fileList.length} : ${iRF.dest} : s${fsize} r${fcnt} : ${writeFileOk}\n`;
+			vTxt += `${String(idx + 1).padStart(2)}/${preBoil.fileList.length} : ${iRF.dest} : s: ${fsize} r: ${fcnt} : ${writeFileOk ? 'ok' : 'error'}\n`;
 		}
 		// final
 		vTxt += `Bopac finishes with ${errCnt} errors\n`;
