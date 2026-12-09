@@ -1,6 +1,6 @@
 {
 	"name": "bopa_mono",
-	"version": "1.0.5",
+	"version": "1.0.6",
 	"description": "The mono-repo for the boilerplate creator bopa",
 	"private": true,
 	"repository": {
