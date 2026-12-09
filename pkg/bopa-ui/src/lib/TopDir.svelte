@@ -31,7 +31,11 @@
 		uTopDir = topDirRe;
 	});
 	function updateTopDir(pVal: string) {
-		uTopDir = pVal;
+		if (pVal !== '') {
+			uTopDir = pVal;
+		} else {
+			uTopDir = topDirRe;
+		}
 	}
 	// uOpt reinit after recipeJson change
 	$effect(() => {
