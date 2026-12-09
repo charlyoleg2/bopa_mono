@@ -24,7 +24,7 @@
 	// functions
 	function firstFiles(): string[] {
 		const rFirst: string[] = [];
-		if (uTopDir !== '' || uOpt.createTopDir) {
+		if (uOpt.createTopDir) {
 			rFirst.push(uTopDir);
 		} else {
 			for (const item of preBoil.dirList) {
@@ -54,6 +54,50 @@
 			}
 		}
 		return [rOk, rBadNames, rDirList];
+	}
+	async function checkConflict(): Promise<number> {
+		let errCnt = 0;
+		const [firstOk, firstBad, dirList] = await checkFirst();
+		if (!firstOk) {
+			errCnt += 1;
+			vTxt += `ERR097: existing file conflicts: ${firstBad.join(', ')}\n`;
+		}
+		// check empty working directory
+		if (uOpt.checkEmptyDir && !uOpt.createTopDir && dirList.length > 0) {
+			errCnt += 1;
+			vTxt += `ERR101: not empty directory: ${dirList.join(', ')}\n`;
+		}
+		return errCnt;
+	}
+	async function checkParentDir(): Promise<number> {
+		let errCnt = 0;
+		const dirLast = await getWorkDirName();
+		if (uOpt.checkParentDir) {
+			if (uOpt.createTopDir) {
+				if (dirLast[0] === uTopDir) {
+					errCnt += 1;
+					vTxt += `ERR105: parent directory and top-directory have the same name: ${uTopDir}\n`;
+				}
+				if (preBoil.topDirParent !== '') {
+					if (preBoil.topDirParent !== dirLast[0]) {
+						errCnt += 1;
+						vTxt += `ERR144: parent directory ${dirLast[0]} expected: ${preBoil.topDirParent}\n`;
+					}
+				}
+			} else {
+				if (dirLast[0] !== uTopDir) {
+					errCnt += 1;
+					vTxt += `ERR153: parent directory ${dirLast[0]} expected: ${uTopDir}\n`;
+				}
+				if (preBoil.topDirParent !== '') {
+					if (preBoil.topDirParent !== dirLast[1]) {
+						errCnt += 1;
+						vTxt += `ERR158: parent directory ${dirLast[1]} expected: ${preBoil.topDirParent}\n`;
+					}
+				}
+			}
+		}
+		return errCnt;
 	}
 	async function mkdirs(): Promise<number> {
 		let errCnt = 0;
@@ -120,22 +164,10 @@
 		vTxt += `Zip-file ${fZipName} created!\n`;
 	}
 	async function actionWriteBoiler() {
-		let errCnt = 0;
 		vTxt = 'Bopac writes a BoilerPlate\n';
-		const [firstOk, firstBad, dirList] = await checkFirst();
-		if (!firstOk) {
-			errCnt += 1;
-			vTxt += `ERR097: existing file conflicts: ${firstBad.join(', ')}\n`;
-		}
-		if (uOpt.checkEmptyDir && !uOpt.createTopDir && dirList.length > 0) {
-			errCnt += 1;
-			vTxt += `ERR101: not empty directory: ${dirList.join(', ')}\n`;
-		}
-		const dirLast = await getWorkDirName();
-		if (uOpt.checkParentDir && uOpt.createTopDir && dirLast[0] === uTopDir) {
-			errCnt += 1;
-			vTxt += `ERR105: parent directory and top-directory have the same name: ${uTopDir}\n`;
-		}
+		let errCnt = 0;
+		errCnt += await checkConflict();
+		errCnt += await checkParentDir();
 		if (errCnt > 0) {
 			vTxt += `INFO140: Bopa encounters ${errCnt} errors and won't write boilerplate\n`;
 		} else {
