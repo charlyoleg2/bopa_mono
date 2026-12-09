@@ -13,6 +13,7 @@ interface tRemoteFile {
 }
 
 interface tPreBoiler {
+	topDirParent: string;
 	topDir: string;
 	topDirCnt: number;
 	dirTree: string;
@@ -30,6 +31,7 @@ interface tZipBoiler {
 }
 
 const preBoil0: tPreBoiler = {
+	topDirParent: '',
 	topDir: '',
 	topDirCnt: 0,
 	dirTree: '',
@@ -163,6 +165,7 @@ function preBoiler(iRecipe: tRecipe, iParamVal: tKeyVal, topDir2: string): tPreB
 	const fContentReplaceKV = genReplaceKV(iRecipe, iParamVal, tReplaceMode.eFContent);
 	const [lastMsg, lastMsgCnt] = genLastMsg(iRecipe, iParamVal);
 	const rBoilerPlate: tPreBoiler = {
+		topDirParent: iRecipe.topDir.parent,
 		topDir: topDir,
 		topDirCnt: topDirCnt,
 		dirTree: dirTree,

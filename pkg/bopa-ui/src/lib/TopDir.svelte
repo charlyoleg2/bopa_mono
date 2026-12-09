@@ -44,6 +44,13 @@
 	<input type="text" value={topDirRe} onchange={(eve) => updateTopDir(eve.currentTarget.value)} />
 	| <span class={{ recommended: chgRecommended }}>{topDirRe}</span>
 	[ {topDirCnt} ]
+	<p>
+		{#if recipeJson.topDir.parent === ''}
+			No recommended Top-Dir-Parent
+		{:else}
+			Recomended Top-Dir-Parent: {recipeJson.topDir.parent}
+		{/if}
+	</p>
 	<ol>
 		<li>
 			<label>

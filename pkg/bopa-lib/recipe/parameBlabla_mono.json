@@ -30,6 +30,7 @@
 	],
 	"topDir": {
 		"name": "ref_parameBlabla_mono",
+		"parent": "",
 		"createTopDir": true,
 		"checkParentDir": true,
 		"checkEmptyDir": true

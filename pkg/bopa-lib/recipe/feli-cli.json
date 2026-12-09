@@ -21,6 +21,7 @@
 	],
 	"topDir": {
 		"name": "ref_feli_mono",
+		"parent": "",
 		"createTopDir": true,
 		"checkParentDir": true,
 		"checkEmptyDir": true
