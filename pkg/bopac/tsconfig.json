@@ -7,7 +7,7 @@
 		"types": ["node"],
 		"strict": true,
 		"outDir": "./build",
-		"module": "esnext",
+		"module": "NodeNext",
 		"moduleResolution": "NodeNext"
 	},
 	"include": ["./src"]
