@@ -8,16 +8,36 @@
 	}
 	let { recipeJson, paramVal = $bindable() }: Props = $props();
 
+	// functions
+	type tKeyBg = Record<string, boolean>;
+	function genParamBg(iRecipe: tRecipe): tKeyBg {
+		const rParamBg: tKeyBg = {};
+		for (const iParam of iRecipe.params) {
+			const pKey = iParam.name;
+			rParamBg[pKey] = false;
+		}
+		return rParamBg;
+	}
+
 	// state and derived
 	let paramDetails = $state(false);
 	let recipeParams = $derived(recipeJson.params);
+	let paramInit = $derived(genParamVal(recipeJson));
+	let paramBg = $derived(genParamBg(recipeJson));
 
 	// paramVal reinit after recipeJson change
 	$effect(() => {
-		paramVal = genParamVal(recipeJson);
+		paramVal = paramInit;
 	});
 	function updateParamVal(pName: string, pVal: string) {
-		paramVal[pName] = pVal;
+		let tParam = paramInit[pName];
+		let tBg = true;
+		if (pVal !== '' && /^[a-zA-Z0-9_-]+$/.test(pVal)) {
+			tParam = pVal;
+			tBg = false;
+		}
+		paramVal[pName] = tParam;
+		paramBg[pName] = tBg;
 	}
 </script>
 
@@ -33,9 +53,10 @@
 							<td colspan="2">
 								<input
 									type="text"
-									value={paramVal[item.name]}
+									value={paramInit[item.name]}
 									onchange={(eve) =>
 										updateParamVal(item.name, eve.currentTarget.value)}
+									class={{ bgWarn: paramBg[item.name] }}
 								/>
 							</td>
 							<td class={{ changed: paramVal[item.name] !== item.default }}>
@@ -100,6 +121,9 @@
 	}
 	table > tbody > tr > td > input[type='text'] {
 		width: 90%;
+	}
+	table > tbody > tr > td > input[type='text'].bgWarn {
+		background-color: lightPink;
 	}
 	table > tbody > tr > td.changed {
 		background-color: lightGreen;

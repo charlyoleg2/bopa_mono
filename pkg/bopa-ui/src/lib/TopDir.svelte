@@ -25,17 +25,21 @@
 		checkParentDir: recipeJson.topDir.checkParentDir,
 		checkEmptyDir: recipeJson.topDir.checkEmptyDir
 	});
+	let bgWarn = $state(false);
 
 	// uTopDir reinit after recipeJson change
 	$effect(() => {
 		uTopDir = topDirRe;
 	});
 	function updateTopDir(pVal: string) {
-		if (pVal !== '') {
-			uTopDir = pVal;
-		} else {
-			uTopDir = topDirRe;
+		let tVal = topDirRe;
+		let tBg = true;
+		if (pVal !== '' && /^[a-zA-Z0-9_-]+$/.test(pVal)) {
+			tVal = pVal;
+			tBg = false;
 		}
+		uTopDir = tVal;
+		bgWarn = tBg;
 	}
 	// uOpt reinit after recipeJson change
 	$effect(() => {
@@ -45,7 +49,12 @@
 
 <section>
 	Top directory
-	<input type="text" value={topDirRe} onchange={(eve) => updateTopDir(eve.currentTarget.value)} />
+	<input
+		type="text"
+		value={topDirRe}
+		onchange={(eve) => updateTopDir(eve.currentTarget.value)}
+		class={{ bgWarn: bgWarn }}
+	/>
 	| <span class={{ recommended: chgRecommended }}>{topDirRe}</span>
 	[ {topDirCnt} ]
 	<p>
@@ -97,6 +106,9 @@
 	}
 	section > input[type='text'] {
 		width: 40%;
+	}
+	section > input[type='text'].bgWarn {
+		background-color: lightPink;
 	}
 	section > ol > li > span.changed,
 	section > span.recommended {
