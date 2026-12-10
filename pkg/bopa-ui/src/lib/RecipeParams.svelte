@@ -23,11 +23,15 @@
 	let paramDetails = $state(false);
 	let recipeParams = $derived(recipeJson.params);
 	let paramInit = $derived(genParamVal(recipeJson));
-	let paramBg = $derived(genParamBg(recipeJson));
+	/* eslint-disable */
+	let paramBg: tKeyBg = $state({});
 
 	// paramVal reinit after recipeJson change
 	$effect(() => {
 		paramVal = paramInit;
+	});
+	$effect(() => {
+		paramBg = genParamBg(recipeJson);
 	});
 	function updateParamVal(pName: string, pVal: string) {
 		let tParam = paramInit[pName];
