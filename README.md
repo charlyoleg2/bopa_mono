@@ -64,6 +64,19 @@ npx bopac@latest --file=path/to/parame99_mono.json
 npx bopac@latest --select=parame99_mono.json
 ```
 
+Current Working Directory Pitfall
+---------------------------------
+
+When using the command `npx bopac`, the boilerplate is written in the *current working directory*. Usually `npx` set the *current working directory* to the directory where the command `npx bopac` is run.
+
+This works as expected in the following situations:
+- not in a npm-package
+- in a standalone npm-package
+- in a sub-directory of the top-package of a mono-repo.
+
+But if you are in a sub-directory of a sub-package of a mono-repo, the top-directory of the sub-package is considered as the *current working directory*. This is an observation. I don't know the justification. This might be a bug of *npx*.
+
+
 Getting started for Dev
 -----------------------
 
