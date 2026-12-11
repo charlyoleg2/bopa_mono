@@ -50,16 +50,15 @@ async function getNodeBackend(sveltekitFetch): Promise<boolean> {
 	return rNodeBackend;
 }
 
-async function getWorkDirName(): Promise<string[]> {
-	const rNames: string[] = ['', ''];
-	let fullPath = '';
+async function getCwd(): Promise<string> {
+	let rFullPath = '';
 	try {
 		const resp = await fetch('/api/bopa/work-dir-name');
 		//await msleep(2000);
 		if (resp.ok) {
 			const rawJson = await resp.json();
 			const parsedJson = zRespWorkDirName.parse(rawJson);
-			fullPath = parsedJson.dirname;
+			rFullPath = parsedJson.dirname;
 			//} else {
 			//	console.log('ERR056: fetch /api/bopa/work-dir-name failed!');
 		}
@@ -67,6 +66,12 @@ async function getWorkDirName(): Promise<string[]> {
 		console.log('ERR059: fetch /api/bopa/work-dir-name failed!');
 		console.log(err);
 	}
+	return rFullPath;
+}
+
+async function getWorkDirName(): Promise<string[]> {
+	const rNames: string[] = ['', ''];
+	const fullPath = await getCwd();
 	if (fullPath !== '') {
 		//console.log(fullPath);
 		const dirList = fullPath.split('/');
@@ -178,6 +183,7 @@ async function postWriteFile(fPath: string, fContent: string): Promise<boolean> 
 export type { tPostPrint, tPostMkdir, tPostWriteFile };
 export {
 	getNodeBackend,
+	getCwd,
 	getWorkDirName,
 	getLsWorkDir,
 	postPrint,

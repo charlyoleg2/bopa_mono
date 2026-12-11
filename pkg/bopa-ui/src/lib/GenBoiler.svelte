@@ -3,6 +3,7 @@
 	import type { tTopDirOptions } from './libParam.ts';
 	import { zipBoiler, ffetch } from 'bopa-lib';
 	import {
+		getCwd,
 		getWorkDirName,
 		getLsWorkDir,
 		postPrint,
@@ -164,7 +165,9 @@
 		vTxt += `Zip-file ${fZipName} created!\n`;
 	}
 	async function actionWriteBoiler() {
-		vTxt = 'Bopac writes a BoilerPlate\n';
+		const cwdPath = await getCwd();
+		vTxt = 'Bopac writes a BoilerPlate in following Current Working Directory:\n';
+		vTxt += `${cwdPath}\n`;
 		let errCnt = 0;
 		errCnt += await checkConflict();
 		errCnt += await checkParentDir();
