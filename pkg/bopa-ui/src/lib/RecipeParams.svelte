@@ -18,30 +18,37 @@
 		}
 		return rParamBg;
 	}
+	function genParamBg2(iBg: tKeyBg, iName: string, iVal: boolean): tKeyBg {
+		const rParamBg: tKeyBg = {};
+		for (const iParam of Object.keys(iBg)) {
+			if (iParam === iName) {
+				rParamBg[iParam] = iVal;
+			} else {
+				rParamBg[iParam] = iBg[iParam];
+			}
+		}
+		return rParamBg;
+	}
 
 	// state and derived
 	let paramDetails = $state(false);
 	let recipeParams = $derived(recipeJson.params);
 	let paramInit = $derived(genParamVal(recipeJson));
-	/* eslint-disable */
-	let paramBg: tKeyBg = $state({});
+	let paramBg = $derived(genParamBg(recipeJson));
 
 	// paramVal reinit after recipeJson change
 	$effect(() => {
 		paramVal = paramInit;
 	});
-	$effect(() => {
-		paramBg = genParamBg(recipeJson);
-	});
 	function updateParamVal(pName: string, pVal: string) {
 		let tParam = paramInit[pName];
-		let tBg = true;
 		if (pVal !== '' && /^[a-zA-Z0-9_-]+$/.test(pVal)) {
 			tParam = pVal;
-			tBg = false;
+			paramBg = genParamBg2(paramBg, pName, false);
+		} else {
+			paramBg = genParamBg2(paramBg, pName, true);
 		}
 		paramVal[pName] = tParam;
-		paramBg[pName] = tBg;
 	}
 </script>
 
