@@ -10,6 +10,9 @@ type tRecipeStock = Record<string, tRecipe>;
 const recipeStock: tRecipeStock = {
 	'parameBlabla_mono.json': json_ParamBlabla_mono,
 	'feli-cli.json': json_Feli_cli
+	// feli sub-package
+	// strof
+	// vag
 };
 
 export { recipeStock };
