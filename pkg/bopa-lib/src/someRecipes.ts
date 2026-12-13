@@ -29,34 +29,34 @@ export { recipeStock };
   - archive_vag
 
 - miniTools_vag
-  - vag
-  - strof_mono
-  - miniTools_mono
-  - dedale_mono
-  - feli_mono
+  - vag : js-cli for sub-repos
+  - strof_mono : console address book
+  - miniTools_vag
+  - dedale_mono : sveltekit + hono
+  - feli_mono : cli for static website
   - ref_feli_mono
-  - dust-mono
-  - bopa_mono
+  - dust-mono : demo of svelte, astro-starlight, uis and cli
+  - bopa_mono : UI for boilerplate
 
 - parametrix_vag
   - parametrix
-  - create-parametrix
+  - create-parametrix : added in Bopa
   - parametrix_vag
   - parame75
   - maker_parame75
   - ref_parameBlabla_mono
 
 - systemix_vag
-  - msysXyz
+  - msysXyz : experimental system break-down
   - systemix_vag
-  - mTestSungleton
+  - mTestSungleton : experimentation with js-singleton for bug-report
 
 - heliomir_vag
-  - heliomir
+  - heliomir : Energy brought by an heliostat
   - heliomir-pages
   - heliomir_vag
   - parame78-pages
-  - contrevent-mono
+  - contrevent-mono : UI thact calculates the nergy per window
   - contrevent-pages
 
 */
