@@ -51,7 +51,7 @@
 	},
 	"devDependencies": {
 		"npm-run-all2": "^9.1.0",
-		"rimraf": "^6.1.4"
+		"rimraf": "^6.1.5"
 	},
 	"allowScripts": {
 		"esbuild@0.28.2": true
