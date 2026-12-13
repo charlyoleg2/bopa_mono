@@ -1,0 +1,61 @@
+{
+	"params": [
+		{
+			"name": "package-name",
+			"default": "UIS",
+			"description": "name of the package",
+			"renameFilePath": "ref_feli_mono",
+			"renameFContent": "ref_feli_mono",
+			"renameLastMsgs": "ref_feli_mono",
+			"renameLeTopDir": "ref_feli_mono"
+		},
+		{
+			"name": "CLI-script",
+			"default": "ref-uis",
+			"description": "name of CLI-script",
+			"renameFilePath": "ref-uis",
+			"renameFContent": "ref-uis",
+			"renameLastMsgs": "ref-uis",
+			"renameLeTopDir": "ref-uis"
+		}
+	],
+	"topDir": {
+		"name": "ref_feli_mono",
+		"parent": "",
+		"createTopDir": true,
+		"checkParentDir": true,
+		"checkEmptyDir": true
+	},
+	"files": [
+		{
+			"url": "https://raw.githubusercontent.com/charlyoleg2/ref_feli_mono/refs/heads/main/",
+			"path": [
+				".editorconfig",
+				".gitignore",
+				".npmrc",
+				"README.md",
+				"package.json",
+				"package-lock.json",
+				"pkg/ref-uis/.gitignore",
+				"pkg/ref-uis/.prettierignore",
+				"pkg/ref-uis/README.md",
+				"pkg/ref-uis/eslint.config.js",
+				"pkg/ref-uis/package.json",
+				"pkg/ref-uis/tsconfig.json",
+				"pkg/ref-uis/src/ref-uis.ts",
+				"pkg/ref-uis/src/ref-uis.test.ts",
+				"pkg/myWebUI/.gitignore",
+				"pkg/myWebUI/README.md",
+				"pkg/myWebUI/package.json",
+				"pkg/myWebUI/src/index.html",
+				"pkg/myWebUI/src/favicon.png"
+			]
+		}
+	],
+	"mkdir": [],
+	"lastMessages": [
+		"echo 'ref-uis created successfully'",
+		"cd ref_feli_mono",
+		"git init && git add . && git commit -am 'initial commit of ref_feli_mono'"
+	]
+}
