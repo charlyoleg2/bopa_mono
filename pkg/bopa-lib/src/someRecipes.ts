@@ -9,12 +9,12 @@ import json_Feli_cli from '../recipe/feli-cli.json' with { type: 'json' };
 type tRecipeStock = Record<string, tRecipe>;
 
 const recipeStock: tRecipeStock = {
-	'recipe0.json': json_recipe0,
-	'parameBlabla_mono.json': json_ParamBlabla_mono,
-	'feli-cli.json': json_Feli_cli
-	// feli sub-package
-	// strof
-	// vag
+	//'recipe0.json': json_recipe0,
+	'parameBlabla-mono.json': json_ParamBlabla_mono,
+	'blabla-uis.json': json_blabla_uis,
+	'blabla-uis-mono.json': json_blabla_uis_mono,
+	'strofDir.json': json_strofDir,
+	'blabla-vag.json': json_blabla_vag
 };
 
 export { recipeStock };
