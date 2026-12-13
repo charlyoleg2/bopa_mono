@@ -24,6 +24,7 @@ Alternatives
 - [projen](https://projen.io/docs/quick-starts/nodejs/hello-world/) - [src](https://github.com/projen/projen)
 - [simple-scaffold](https://chenasraf.github.io/simple-scaffold/) - [src](https://github.com/chenasraf/simple-scaffold)
 - [yeoman](http://yeoman.io/) - [src](https://github.com/yeoman/yo)
+- [degit](https://www.npmjs.com/package/degit) - [src](https://github.com/Rich-Harris/degit)
 
 Those solutions are templates and cli based, well adapted for developers.
 *Bopa* with its Web-UI eases the usage. Templates are replaced by reference projects, which ease the maintenance.
