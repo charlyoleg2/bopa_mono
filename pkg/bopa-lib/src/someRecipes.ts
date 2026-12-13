@@ -2,8 +2,8 @@
 
 import type { tRecipe } from './recipeZod.ts';
 
-import json_recipe0 from '../recipe/recipe0.json' with { type: 'json' };
-import json_ParamBlabla_mono from '../recipe/parameBlabla_mono.json' with { type: 'json' };
+//import json_recipe0 from '../recipe/recipe0.json' with { type: 'json' };
+import json_ParamBlabla_mono from '../recipe/parameBlabla-mono.json' with { type: 'json' };
 import json_blabla_uis from '../recipe/blabla-uis.json' with { type: 'json' };
 import json_blabla_uis_mono from '../recipe/blabla-uis-mono.json' with { type: 'json' };
 import json_strofDir from '../recipe/strofDir.json' with { type: 'json' };
