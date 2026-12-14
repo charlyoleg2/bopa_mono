@@ -43,7 +43,7 @@
 	"lastMessages": [
 		"cd ref_blabla_vag",
 		"npm install",
-		"git init && git add . && git commit -am 'initial commit of recipe0' # (optional)"
+		"git init && git add . && git commit -am 'initial commit of recipe0' # (optional)",
 		"vim blabla_repos.yml",
 		"npm run",
 		"npm run vag-list",
