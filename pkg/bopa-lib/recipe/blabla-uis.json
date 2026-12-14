@@ -1,18 +1,18 @@
 {
 	"params": [
 		{
-			"name": "package-name",
-			"default": "UIS",
-			"description": "name of the package",
-			"renameFilePath": "ref_feli_mono",
-			"renameFContent": "ref_feli_mono",
-			"renameLastMsgs": "ref_feli_mono",
-			"renameLeTopDir": "ref_feli_mono"
+			"name": "Name of the static website",
+			"default": "myWebUI",
+			"description": "Package-name of the static web package",
+			"renameFilePath": "myWebUI",
+			"renameFContent": "myWebUI",
+			"renameLastMsgs": "myWebUI",
+			"renameLeTopDir": "myWebUI"
 		},
 		{
-			"name": "CLI-script",
-			"default": "ref-uis",
-			"description": "name of CLI-script",
+			"name": "Name of the local-server-cli",
+			"default": "blabla-uis",
+			"description": "Package-name of the cli package that serves the static website",
 			"renameFilePath": "ref-uis",
 			"renameFContent": "ref-uis",
 			"renameLastMsgs": "ref-uis",
@@ -20,42 +20,34 @@
 		}
 	],
 	"topDir": {
-		"name": "ref_feli_mono",
-		"parent": "",
+		"name": "ref-uis",
+		"parent": "pkg",
 		"createTopDir": true,
 		"checkParentDir": true,
 		"checkEmptyDir": true
 	},
 	"files": [
 		{
-			"url": "https://raw.githubusercontent.com/charlyoleg2/ref_feli_mono/refs/heads/main/",
+			"url": "https://raw.githubusercontent.com/charlyoleg2/ref_feli_mono/refs/heads/main/pkg/ref-uis/",
 			"path": [
-				".editorconfig",
 				".gitignore",
-				".npmrc",
+				".prettierignore",
 				"README.md",
+				"eslint.config.js",
 				"package.json",
-				"package-lock.json",
-				"pkg/ref-uis/.gitignore",
-				"pkg/ref-uis/.prettierignore",
-				"pkg/ref-uis/README.md",
-				"pkg/ref-uis/eslint.config.js",
-				"pkg/ref-uis/package.json",
-				"pkg/ref-uis/tsconfig.json",
-				"pkg/ref-uis/src/ref-uis.ts",
-				"pkg/ref-uis/src/ref-uis.test.ts",
-				"pkg/myWebUI/.gitignore",
-				"pkg/myWebUI/README.md",
-				"pkg/myWebUI/package.json",
-				"pkg/myWebUI/src/index.html",
-				"pkg/myWebUI/src/favicon.png"
+				"tsconfig.json",
+				"src/ref-uis.ts",
+				"src/ref-uis.test.ts"
 			]
 		}
 	],
 	"mkdir": [],
 	"lastMessages": [
-		"echo 'ref-uis created successfully'",
-		"cd ref_feli_mono",
-		"git init && git add . && git commit -am 'initial commit of ref_feli_mono'"
+		"# integrate ref-uis to the top-package-scripts",
+		"npm install",
+		"git add . && git commit -am 'add ref-uis'  # (optional)",
+		"npm -w ref-uis run ci",
+		"npm -w ref-uis run run",
+		"npm -w ref-uis run clean  # (optional)"
 	]
 }

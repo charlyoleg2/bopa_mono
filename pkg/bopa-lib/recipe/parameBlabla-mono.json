@@ -12,7 +12,7 @@
 		{
 			"name": "design-package-name",
 			"default": "desiBlabla",
-			"description": "Name of the Parametrix design package. It will also be declined with the ",
+			"description": "Name of the Parametrix design package. It will also be declined with the suffix -ui; -uis, -cli",
 			"renameFilePath": "desiBlabla",
 			"renameFContent": "desiBlabla",
 			"renameLastMsgs": "desiBlabla",

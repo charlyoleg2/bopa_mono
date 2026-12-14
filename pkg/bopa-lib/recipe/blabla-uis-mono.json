@@ -1,18 +1,27 @@
 {
 	"params": [
 		{
-			"name": "package-name",
-			"default": "UIS",
-			"description": "name of the package",
+			"name": "Top-package-mono",
+			"default": "blabla-mono",
+			"description": "Name of the top-package wich contains the sub-packages",
 			"renameFilePath": "ref_feli_mono",
 			"renameFContent": "ref_feli_mono",
 			"renameLastMsgs": "ref_feli_mono",
 			"renameLeTopDir": "ref_feli_mono"
 		},
 		{
-			"name": "CLI-script",
-			"default": "ref-uis",
-			"description": "name of CLI-script",
+			"name": "Name of the static website",
+			"default": "myWebUI",
+			"description": "Package-name of the static web package",
+			"renameFilePath": "myWebUI",
+			"renameFContent": "myWebUI",
+			"renameLastMsgs": "myWebUI",
+			"renameLeTopDir": "myWebUI"
+		},
+		{
+			"name": "Name of the local-server-cli",
+			"default": "blabla-uis",
+			"description": "Package-name of the cli package that serves the static website",
 			"renameFilePath": "ref-uis",
 			"renameFContent": "ref-uis",
 			"renameLastMsgs": "ref-uis",
@@ -54,8 +63,11 @@
 	],
 	"mkdir": [],
 	"lastMessages": [
-		"echo 'ref-uis created successfully'",
 		"cd ref_feli_mono",
-		"git init && git add . && git commit -am 'initial commit of ref_feli_mono'"
+		"npm install",
+		"git init && git add . && git commit -am 'initial commit of ref_feli_mono'  # (optional)",
+		"npm run ci",
+		"npm run run",
+		"npm run clean  # (optional)"
 	]
 }
