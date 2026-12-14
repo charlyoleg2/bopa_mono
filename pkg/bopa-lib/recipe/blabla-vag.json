@@ -1,17 +1,26 @@
 {
 	"params": [
 		{
-			"name": "param1",
-			"default": "bla",
-			"description": "an example of parameters",
-			"renameFilePath": "bla",
-			"renameFContent": "bla",
-			"renameLastMsgs": "bla",
-			"renameLeTopDir": "bla"
+			"name": "top-repo name",
+			"default": "blabla-vag",
+			"description": "Name of the vag-container git-repository",
+			"renameFilePath": "ref_blabla_vag",
+			"renameFContent": "ref_blabla_vag",
+			"renameLastMsgs": "ref_blabla_vag",
+			"renameLeTopDir": "ref_blabla_vag"
+		},
+		{
+			"name": "config filename",
+			"default": "blabla_repos",
+			"description": "Name of the config-file",
+			"renameFilePath": "blabla_repos",
+			"renameFContent": "blabla_repos",
+			"renameLastMsgs": "blabla_repos",
+			"renameLeTopDir": "blabla_repos"
 		}
 	],
 	"topDir": {
-		"name": "recipe0",
+		"name": "ref_blabla_vag",
 		"parent": "",
 		"createTopDir": true,
 		"checkParentDir": true,
@@ -19,14 +28,28 @@
 	},
 	"files": [
 		{
-			"url": "https://raw.githubusercontent.com/charlyoleg2/ref_feli_mono/refs/heads/main/",
-			"path": [".editorconfig", ".gitignore", ".npmrc", "README.md", "package.json"]
+			"url": "https://raw.githubusercontent.com/charlyoleg2/ref_blabla_vag/refs/heads/main/",
+			"path": [
+				"./.editorconfig",
+				"./.gitignore",
+				"./README.md",
+				"./blabla_repos.yml",
+				"./package-lock.json",
+				"./package.json"
+			]
 		}
 	],
-	"mkdir": [],
+	"mkdir": ["repos"],
 	"lastMessages": [
-		"echo 'recipe0 created successfully'",
-		"cd recipe0",
-		"git init && git add . && git commit -am 'initial commit of recipe0'"
+		"cd ref_blabla_vag",
+		"npm install",
+		"git init && git add . && git commit -am 'initial commit of recipe0' # (optional)"
+		"vim blabla_repos.yml",
+		"npm run",
+		"npm run vag-list",
+		"npm run vag-clone",
+		"npm run vag-pull",
+		"npm run vag-status",
+		"npm run vag-diff"
 	]
 }
