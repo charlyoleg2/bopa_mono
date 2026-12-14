@@ -1,17 +1,17 @@
 {
 	"params": [
 		{
-			"name": "param1",
-			"default": "bla",
-			"description": "an example of parameters",
-			"renameFilePath": "bla",
-			"renameFContent": "bla",
-			"renameLastMsgs": "bla",
-			"renameLeTopDir": "bla"
+			"name": "Top-directory name",
+			"default": "strofDir",
+			"description": "The name of the top-directory, which you can optionaly becomes a git-repository",
+			"renameFilePath": "ref-strofDir",
+			"renameFContent": "ref-strofDir",
+			"renameLastMsgs": "ref-strofDir",
+			"renameLeTopDir": "ref-strofDir"
 		}
 	],
 	"topDir": {
-		"name": "recipe0",
+		"name": "ref-strofDir",
 		"parent": "",
 		"createTopDir": true,
 		"checkParentDir": true,
@@ -19,14 +19,35 @@
 	},
 	"files": [
 		{
-			"url": "https://raw.githubusercontent.com/charlyoleg2/ref_feli_mono/refs/heads/main/",
-			"path": [".editorconfig", ".gitignore", ".npmrc", "README.md", "package.json"]
+			"url": "https://raw.githubusercontent.com/charlyoleg2/ref_strofDir/refs/heads/main/",
+			"path": [
+				"./.editorconfig",
+				"./.gitignore",
+				"./strof_config.js",
+				"./README.md",
+				"./gen_strof_for_nodejs.js",
+				"./gen_strof_for_linux_bash.js",
+				"./gen_strof_for_windows.js",
+				"./package-lock.json",
+				"./package.json",
+				"./data/rep_business.txt",
+				"./data/rep_contacts.txt",
+				"./data/rep_friends.txt",
+				"./data/rep_familly.txt"
+			]
 		}
 	],
 	"mkdir": [],
 	"lastMessages": [
-		"echo 'recipe0 created successfully'",
-		"cd recipe0",
-		"git init && git add . && git commit -am 'initial commit of recipe0'"
+		"cd ref-strofDir",
+		"npm install",
+		"git init && git add -A && git commit -m 'Initial commit of ref-strofDir'  # (optional)",
+		"vim data/rep_contacts.txt  # (optional)",
+		"vim strof_config.js  # (optional)",
+		"node gen_strof_for_nodejs.js",
+		"chmod +x strof.mjs",
+		"mv strof.mjs ~/bin/",
+		"strof.mjs tom ardennes",
+		"strof.mjs tom ardennes -v champagne -a"
 	]
 }
