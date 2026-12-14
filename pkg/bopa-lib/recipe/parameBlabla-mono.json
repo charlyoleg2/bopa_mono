@@ -3,7 +3,7 @@
 		{
 			"name": "repo-name",
 			"default": "parameBlabla_mono",
-			"description": "name of the repository",
+			"description": "Name of the repository",
 			"renameFilePath": "ref_parameBlabla_mono",
 			"renameFContent": "ref_parameBlabla_mono",
 			"renameLastMsgs": "ref_parameBlabla_mono",
@@ -12,7 +12,7 @@
 		{
 			"name": "design-package-name",
 			"default": "desiBlabla",
-			"description": "name of the Parametrix design package",
+			"description": "Name of the Parametrix design package. It will also be declined with the ",
 			"renameFilePath": "desiBlabla",
 			"renameFContent": "desiBlabla",
 			"renameLastMsgs": "desiBlabla",
@@ -21,7 +21,7 @@
 		{
 			"name": "design-name",
 			"default": "myBox",
-			"description": "name of one Parametrix design example",
+			"description": "Name of one Parametrix design example. I.e. name of the example of 3D shape",
 			"renameFilePath": "myBox",
 			"renameFContent": "myBox",
 			"renameLastMsgs": "myBox",
@@ -110,6 +110,12 @@
 	"mkdir": [],
 	"lastMessages": [
 		"cd ref_parameBlabla_mono",
-		"git init && git add . && git commit -am 'initial commit of ref_parameBlabla_mono'"
+		"npm install",
+		"git init && git add . && git commit -am 'initial commit of ref_parameBlabla_mono'  # (optional)",
+		"inkscape pkg/desiBlabla/src/myGroup1/svg/src_myBox.svg  # (optional)",
+		"vim pkg/desiBlabla/src/myGroup1/myBox.ts  # (optional)",
+		"npm run ci",
+		"npm run preview",
+		"npm run clean  # (optional)"
 	]
 }
