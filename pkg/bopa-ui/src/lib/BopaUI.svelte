@@ -31,7 +31,7 @@
 	<h1><b>Bopa</b> quickly writes your boilerplate files</h1>
 	<p>
 		<i>Bopa online</i> can generate zip-files. <i>Bopa CLI</i> can also write files in the
-		working directory with <code>npx bopac</code>
+		working directory with <code>npx bopac@latest</code>
 	</p>
 	<h2>1- Choose a recipe</h2>
 	<ChooseRecipe bind:recipeName bind:recipeContent --cbg="#FE5A1D" />
