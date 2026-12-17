@@ -44,8 +44,9 @@
 			<p>{recipeRead.msg}</p>
 		{/if}
 	{:else}
-		<p>Recipe: {recipeName}</p>
-		<p>Description: {recipeRead.recipe.presentation.description}</p>
+		<p><i>Recipe</i>: {recipeName}</p>
+		<p><i>Description</i>: {recipeRead.recipe.presentation.description}</p>
+		<p><i>Links</i>:</p>
 		<ol>
 			{#each recipeRead.recipe.presentation.links as iLink, idx (idx)}
 				<li><a href={iLink.url} rel="external">{iLink.label}</a></li>
