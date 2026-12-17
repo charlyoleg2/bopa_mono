@@ -1,4 +1,25 @@
 {
+	"presentation": {
+		"description": "The boilerplate of an example of mono-repository using Feli, a local-web-server-cli",
+		"links": [
+			{
+				"label": "code",
+				"url": "https://github.com/charlyoleg2/feli_mono"
+			},
+			{
+				"label": "docs",
+				"url": "https://charlyoleg2.github.io/feli_mono/"
+			},
+			{
+				"label": "Feli package",
+				"url": "https://www.npmjs.com/package/feli"
+			},
+			{
+				"label": "Reference repository",
+				"url": "https://github.com/charlyoleg2/ref_feli_mono"
+			}
+		]
+	},
 	"params": [
 		{
 			"name": "Top-package-mono",

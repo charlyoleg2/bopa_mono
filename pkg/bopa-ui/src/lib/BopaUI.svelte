@@ -45,6 +45,12 @@
 		{/if}
 	{:else}
 		<p>Recipe: {recipeName}</p>
+		<p>Description: {recipeRead.recipe.presentation.description}</p>
+		<ol>
+			{#each recipeRead.recipe.presentation.links as iLink, idx (idx)}
+				<li><a href={iLink.url} rel="external">{iLink.label}</a></li>
+			{/each}
+		</ol>
 		<h2>2- Choose the parameter values</h2>
 		<RecipeParams recipeJson={recipeRead.recipe} bind:paramVal --cbg="#FE8116" />
 		<h2>3- Choose the top-directory name</h2>

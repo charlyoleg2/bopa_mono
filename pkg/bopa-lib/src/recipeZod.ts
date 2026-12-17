@@ -3,6 +3,15 @@
 import * as z from 'zod';
 
 const zRecipe = z.strictObject({
+	presentation: z.strictObject({
+		description: z.string(),
+		links: z.array(
+			z.strictObject({
+				label: z.string(),
+				url: z.string()
+			})
+		)
+	}),
 	params: z.array(
 		z.strictObject({
 			name: z.string(),
@@ -34,6 +43,10 @@ const zRecipe = z.strictObject({
 type tRecipe = z.infer<typeof zRecipe>;
 
 const cRecipe0: tRecipe = {
+	presentation: {
+		description: '',
+		links: []
+	},
 	params: [],
 	topDir: {
 		parent: '',

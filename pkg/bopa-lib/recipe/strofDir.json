@@ -1,4 +1,21 @@
 {
+	"presentation": {
+		"description": "The boilerplate for your Strof data",
+		"links": [
+			{
+				"label": "code",
+				"url": "https://github.com/charlyoleg2/strof_mono"
+			},
+			{
+				"label": "Strof package",
+				"url": "https://www.npmjs.com/package/strof"
+			},
+			{
+				"label": "Reference repository",
+				"url": "https://github.com/charlyoleg2/ref_strofDir"
+			}
+		]
+	},
 	"params": [
 		{
 			"name": "Top-directory name",

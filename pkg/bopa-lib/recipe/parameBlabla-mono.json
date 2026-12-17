@@ -1,4 +1,29 @@
 {
+	"presentation": {
+		"description": "The boilerplate of a Parametrix (3d models) project",
+		"links": [
+			{
+				"label": "Catalog of 3D shapes",
+				"url": "https://parametrix.fr/"
+			},
+			{
+				"label": "code",
+				"url": "https://github.com/charlyoleg2/parametrix"
+			},
+			{
+				"label": "docs",
+				"url": "https://charlyoleg2.github.io/parametrix/"
+			},
+			{
+				"label": "Geometrix package",
+				"url": "https://www.npmjs.com/package/geometrix"
+			},
+			{
+				"label": "Reference repository",
+				"url": "https://github.com/charlyoleg2/ref_parameBlabla_mono"
+			}
+		]
+	},
 	"params": [
 		{
 			"name": "repo-name",

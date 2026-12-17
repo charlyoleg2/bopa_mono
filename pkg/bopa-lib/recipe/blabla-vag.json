@@ -1,4 +1,25 @@
 {
+	"presentation": {
+		"description": "The boilerplate of a top-repository containing sub-repositories using Vag",
+		"links": [
+			{
+				"label": "code",
+				"url": "https://github.com/charlyoleg2/vag"
+			},
+			{
+				"label": "docs",
+				"url": "https://charlyoleg2.github.io/vag/"
+			},
+			{
+				"label": "Vag_tools package",
+				"url": "https://www.npmjs.com/package/vag_tools"
+			},
+			{
+				"label": "Reference repository",
+				"url": "https://github.com/charlyoleg2/ref_blabla_vag"
+			}
+		]
+	},
 	"params": [
 		{
 			"name": "top-repo name",

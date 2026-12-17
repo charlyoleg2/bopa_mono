@@ -1,4 +1,25 @@
 {
+	"presentation": {
+		"description": "The boilerplate for adding to your mono-repo a local-web-server-cli package, based on Feli",
+		"links": [
+			{
+				"label": "code",
+				"url": "https://github.com/charlyoleg2/feli_mono"
+			},
+			{
+				"label": "docs",
+				"url": "https://charlyoleg2.github.io/feli_mono/"
+			},
+			{
+				"label": "Feli package",
+				"url": "https://www.npmjs.com/package/feli"
+			},
+			{
+				"label": "Reference repository",
+				"url": "https://github.com/charlyoleg2/ref_feli_mono"
+			}
+		]
+	},
 	"params": [
 		{
 			"name": "Name of the static website",
