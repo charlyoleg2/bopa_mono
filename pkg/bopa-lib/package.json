@@ -69,7 +69,7 @@
 	},
 	"dependencies": {
 		"@zip.js/zip.js": "^2.27.0",
-		"concept-tree": "^1.0.7",
+		"concept-tree": "^1.0.8",
 		"zod": "^4.6.7"
 	},
 	"devDependencies": {
