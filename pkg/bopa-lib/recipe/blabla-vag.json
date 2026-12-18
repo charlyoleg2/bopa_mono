@@ -22,26 +22,17 @@
 	},
 	"params": [
 		{
-			"name": "top-repo name",
-			"default": "blabla-vag",
-			"description": "Name of the vag-container git-repository",
-			"renameFilePath": "ref_blabla_vag",
-			"renameFContent": "ref_blabla_vag",
-			"renameLastMsgs": "ref_blabla_vag",
-			"renameLeTopDir": "ref_blabla_vag"
-		},
-		{
-			"name": "config filename",
-			"default": "blabla_repos",
-			"description": "Name of the config-file",
-			"renameFilePath": "blabla_repos",
-			"renameFContent": "blabla_repos",
-			"renameLastMsgs": "blabla_repos",
-			"renameLeTopDir": "blabla_repos"
+			"name": "project name",
+			"default": "blabla",
+			"description": "Name of the bundle of git-repositories",
+			"renameFilePath": "blabla",
+			"renameFContent": "blabla",
+			"renameLastMsgs": "blabla",
+			"renameLeTopDir": "blabla"
 		}
 	],
 	"topDir": {
-		"name": "ref_blabla_vag",
+		"name": "blabla-vag",
 		"parent": "",
 		"createTopDir": true,
 		"checkParentDir": true,
