@@ -3,6 +3,8 @@
 	import type { tTopDirOptions } from './libParam.ts';
 	import { readRecipe, preBoiler } from 'bopa-lib';
 	import { uOpt0 } from './libParam.ts';
+	import pkgBopa from '../../../../package.json' with { type: 'json' };
+	import pkgBopaCli from '../../../bopac/package.json' with { type: 'json' };
 
 	import ChooseRecipe from './ChooseRecipe.svelte';
 	import RecipeParams from './RecipeParams.svelte';
@@ -32,6 +34,10 @@
 	<p>
 		<i>Bopa online</i> can generate zip-files. <i>Bopa CLI</i> can also write files in the
 		working directory with <code>npx bopac@latest</code>
+		<br />
+		<a href="https://charlyoleg2.github.io/bopa_mono/">Bopa V{pkgBopa.version}</a> -
+		<a href="https://github.com/charlyoleg2/bopa_mono">sources</a> -
+		<a href="https://www.npmjs.com/package/bopac">bopac V{pkgBopaCli.version}</a>
 	</p>
 	<h2>1- Choose a recipe</h2>
 	<ChooseRecipe bind:recipeName bind:recipeContent --cbg="#FE5A1D" />
