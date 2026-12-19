@@ -53,7 +53,7 @@
 	],
 	"mkdir": ["repos"],
 	"lastMessages": [
-		"cd ref_blabla_vag",
+		"cd blabla-vag",
 		"npm install",
 		"git init && git add . && git commit -am 'initial commit of recipe0' # (optional)",
 		"vim blabla_repos.yml",
