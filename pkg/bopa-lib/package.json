@@ -68,7 +68,7 @@
 		"clean": "rimraf node_modules build dist tmp"
 	},
 	"dependencies": {
-		"@zip.js/zip.js": "^2.27.0",
+		"@zip.js/zip.js": "^2.28.0",
 		"concept-tree": "^1.0.9",
 		"zod": "^4.6.7"
 	},
